@@ -32,15 +32,15 @@
       "releasedAt": null,
       "repositories": {
         "studio": {
-          "ref": "3fa14e6f2d27aafde3537d65f926a84b2ff3fe4d",
+          "ref": "a3d2c973fb02a2b027f5a57abf61d935909161d0",
           "tag": null
         },
         "runtime": {
-          "ref": "2e3e07ea7b836286ca8770206a69f205856a8e5e",
+          "ref": "a5c11c0c58454d1e7d8ae48001c2a632cf54a23a",
           "tag": null
         },
         "cli": {
-          "ref": "572ff8cfaada19e98aec430d381afc6530ff0297",
+          "ref": "2a89192e144349688f3e028ca354696fa1dab21e",
           "tag": null
         }
       }

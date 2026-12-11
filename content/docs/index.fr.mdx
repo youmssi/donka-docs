@@ -34,4 +34,24 @@ attendent dans une mémoire tampon bornée jusqu’à ce que Studio puisse les r
 pour les pipelines de livraison. Il vérifie les téléchargements et aide à maintenir
 les formulaires en accord avec leurs contrats d’entrée.
 
+## Cas d'usage : les packs de démarrage
+
+Chaque [pack de démarrage](./evidence/packs/) est un projet prêt à l'emploi, avec ses décisions, des scénarios de test qui passent et un guide en français et en anglais. L'importer crée un projet ordinaire que la banque adapte ensuite à sa propre politique.
+
+- [Crédit aux particuliers](./evidence/packs/retail-credit/) : capacité de remboursement, grille de score, classes de risque et codes motifs pour les prêts personnels.
+- [Trésorerie des PME](./evidence/packs/sme-treasury/) : découverts et crédits court terme des petites entreprises, par secteur et couverture des flux.
+- [Notation du risque KYC](./evidence/packs/kyc-risk-rating/) : risque de blanchiment d'un client, niveau de vigilance et prochaine revue.
+- [Plafonds mobile money](./evidence/packs/mobile-money-limits/) : plafonds et frais des transactions selon le niveau KYC du portefeuille.
+
+Les packs sont écrits pour le marché CEMAC et le franc CFA (XAF). Leurs seuils sont des exemples à confirmer avec la politique de la banque, pas des recommandations.
+
+## Les décisions d'architecture qui comptent pour un client
+
+- [Studio et Runtime sont séparés](./evidence/decisions/001/) : ils ne partagent que des artefacts de release signés ; une panne de Studio n'arrête pas les décisions.
+- [Une seule version du moteur](./evidence/decisions/003/) : la simulation de Studio et le Runtime évaluent avec le même moteur ; un scénario testé se comporte de la même façon en production.
+- [Session web de même origine](./evidence/decisions/002/) et [sessions dans la base de Studio](./evidence/decisions/007/) : aucun jeton dans le stockage du navigateur, et la déconnexion met fin à la session côté serveur.
+- [Mesures de performance sur matériel comparable](./evidence/decisions/008/) : les chiffres ne sont comparés que sur un matériel et des échantillons identiques.
+
+Les décisions d'architecture sont rédigées en anglais.
+
 Lisez [Architecture](./architecture/) pour les connexions et les frontières de confiance.

@@ -16,3 +16,11 @@ Donka fonctionne sur l’infrastructure que vous exploitez. Commencez par une in
 ## Avant la production
 
 Convenez avec le propriétaire client de l’hôte, du domaine, de la destination des sauvegardes, de la gestion des secrets et des rôles d’approbation. Testez une publication en préproduction. Une publication en production exige toujours le parcours d’approbation habituel. Le résultat de la répétition de restauration est résumé dans [Confiance et sécurité](../trust/).
+
+## Du pack à la production
+
+1. **Importer un pack.** Un administrateur ouvre **Projets → Depuis un pack** et choisit l’un des [packs de démarrage](../evidence/packs/), sous le nom et la clé de projet de son choix.
+2. **L’adapter à votre politique.** Le guide de chaque pack liste les seuils et les règles à confirmer. Modifiez les décisions dans Studio en gardant les scénarios de test au vert.
+3. **Enregistrer une version et assembler une publication.** Une publication est immuable : ce qui a été testé est ce qui est publié.
+4. **Déployer en préproduction.** Faites charger la publication par un Runtime de préproduction et envoyez-lui des requêtes représentatives.
+5. **Approuver et déployer en production.** Un autre responsable approuve le déploiement en production ; l’auteur ne peut pas approuver sa propre publication.

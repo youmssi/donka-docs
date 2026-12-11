@@ -32,4 +32,22 @@ queue in a bounded buffer until Studio can receive them.
 a developer's delivery pipeline. It checks downloads and helps keep forms aligned
 with their input contracts.
 
+## Use cases: the starter packs
+
+Each [starter pack](./evidence/packs/) is a ready-made project with decisions, passing test scenarios and a guide in English and French. Importing one creates an ordinary project that the bank then adapts to its own policy.
+
+- [Retail credit](./evidence/packs/retail-credit/): affordability, scorecard, risk bands and reason codes for personal loans.
+- [SME treasury](./evidence/packs/sme-treasury/): overdrafts and short-term loans for small businesses, by sector and cash-flow cover.
+- [KYC risk rating](./evidence/packs/kyc-risk-rating/): a customer's money-laundering risk, due-diligence level and next review.
+- [Mobile money limits](./evidence/packs/mobile-money-limits/): transaction limits and fees against the wallet's KYC tier.
+
+The packs are written for the CEMAC market and the XAF currency. Their thresholds are examples to confirm with the bank's own policy, not recommendations.
+
+## Architecture decisions that matter to a customer
+
+- [Studio and Runtime are separate](./evidence/decisions/001/): they share only signed release artifacts, so a Studio outage does not stop decisions.
+- [One engine version](./evidence/decisions/003/): Studio's simulation and the Runtime evaluate with the same engine, so a tested scenario behaves the same in production.
+- [Same-origin web session](./evidence/decisions/002/) and [sessions on Studio's own database](./evidence/decisions/007/): no token in the browser's storage, and sign-out ends the session on the server.
+- [Hardware-matched performance baselines](./evidence/decisions/008/): performance figures are compared only on matching hardware and samples.
+
 Read [Architecture](./architecture/) for the connections and trust boundaries.

@@ -1,0 +1,36 @@
+---
+title: Exploiter Donka
+description: Installer, mettre à jour, sauvegarder, renouveler les secrets et surveiller une installation.
+---
+
+Les exploitants font tourner Studio, un ou plusieurs Runtimes et PostgreSQL sur une infrastructure que le client maîtrise. Le [guide d’installation](../evidence/installation/) fait référence pour chaque étape ci-dessous ; cette page indique où se trouve chaque tâche.
+
+## Installer
+
+[Installez](../evidence/installation/#1-installer) avec `donka-admin init`, à partir des images publiées et signées ou sans accès à Internet.
+
+## Vérifier chaque déploiement
+
+Lancez le [test de fumée](../evidence/installation/#2-test-de-fumée-après-chaque-déploiement) après chaque déploiement. Les répartiteurs de charge vérifient chaque Runtime sur `GET /api/health` ; Studio répond sur `/health` et `/ready` sous le chemin de base de son API (normalement `/api/v1/health`).
+
+## Sauvegarder et restaurer
+
+[Sauvegardez](../evidence/installation/#3-sauvegarder) la base de données et le volume des publications. La restauration a été répétée sur des données de démonstration ; le résultat figure dans [Confiance et sécurité](../trust/).
+
+## Mettre à jour
+
+[Mettez à jour](../evidence/installation/#4-mettre-à-jour) avec `donka-admin upgrade`, qui vérifie les signatures des nouvelles images, contrôle la compatibilité des versions et sauvegarde l’installation avant de modifier quoi que ce soit.
+
+## Renouveler les secrets
+
+[Renouvelez les secrets](../evidence/installation/#5-renouveler-les-secrets) depuis des fichiers de secrets plutôt que des valeurs d’environnement. Les paramètres propres au Runtime sont dans son [guide de configuration](../evidence/runtime/configuration/).
+
+## Surveiller
+
+- Santé des services : `GET /api/health` sur chaque Runtime, `/api/v1/health` et `/api/v1/ready` sur Studio avec le chemin de base par défaut.
+- Décisions : [surveiller la population](../evidence/installation/#surveiller-la-population-dnk-57) montre la répartition des décisions semaine par semaine et l’écart de la population depuis une période de référence.
+- Enregistrements de décision : le [journal des décisions](../evidence/runtime/decision-log/) du Runtime décrit son tampon borné et ce qui se passe quand Studio est injoignable.
+
+## Monter en charge
+
+[Faites tourner deux Runtimes ou plus et votre propre PostgreSQL](../evidence/installation/#6-deux-runtimes-ou-plus-et-un-postgresql-à-vous) derrière votre répartiteur de charge.

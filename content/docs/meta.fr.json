@@ -1,4 +1,14 @@
 {
   "title": "Documentation Donka",
-  "pages": ["index", "architecture", "getting-started", "integrate", "trust", "performance", "reference", "evidence"]
+  "pages": [
+    "index",
+    "architecture",
+    "getting-started",
+    "integrate",
+    "operate",
+    "trust",
+    "performance",
+    "reference",
+    "evidence"
+  ]
 }

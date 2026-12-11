@@ -17,6 +17,18 @@ export function checkManifest(manifest) {
   if (ids.some((id) => typeof id !== 'string' || !VERSION_ID.test(id)) || new Set(ids).size !== ids.length) {
     throw new Error('The release manifest must name each version once, with a lowercase id.');
   }
+  for (const version of manifest.versions) {
+    if (!version.releasedAt) continue;
+    // A release is documented from what was published, never from an untagged revision.
+    const untagged = Object.entries(version.repositories ?? {}).filter(
+      ([, pin]) => typeof pin?.tag !== 'string' || pin.ref !== pin.tag,
+    );
+    if (untagged.length > 0 || Object.keys(version.repositories ?? {}).length === 0) {
+      throw new Error(
+        `Release ${version.id} must pin a published tag in every repository: ${untagged.map(([key]) => key).join(', ')}`,
+      );
+    }
+  }
   if (!ids.includes(manifest.current)) {
     throw new Error(`Unknown current documentation version: ${manifest.current}`);
   }

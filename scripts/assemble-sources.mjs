@@ -88,7 +88,17 @@ function readPinned(repository, filePath) {
   }
 }
 
-function rewriteLinks(markdown, repository, sourcePath) {
+// A link between two assembled files stays on the site; any other relative link goes to the
+// pinned source on GitHub.
+const assembledSlugs = new Map(
+  Object.entries(manifest.repositories).flatMap(([key, repository]) =>
+    repository.files.flatMap((entry) =>
+      [entry.path, entry.translatedPath].filter(Boolean).map((file) => [`${key}:${file}`, entry.slug]),
+    ),
+  ),
+);
+
+function rewriteLinks(markdown, repository, sourcePath, page) {
   const lines = markdown.split(/\r?\n/);
   let fence;
   for (let index = 0; index < lines.length; index += 1) {
@@ -105,6 +115,11 @@ function rewriteLinks(markdown, repository, sourcePath) {
       const [file, ...anchor] = href.split('#');
       const base = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), file));
       if (base === '..' || base.startsWith('../')) return whole;
+      const onSite = page && assembledSlugs.get(`${page.key}:${base}`);
+      if (onSite) {
+        const relative = path.posix.relative(page.slug, onSite) || '.';
+        return `${start}${relative}/${anchor.length ? `#${anchor.join('#')}` : ''}${end}`;
+      }
       const target = `${repository.url}/blob/${repository.ref}/${base}${anchor.length ? `#${anchor.join('#')}` : ''}`;
       return `${start}${target}${end}`;
     });
@@ -143,7 +158,7 @@ for (const [key, repository] of Object.entries(manifest.repositories)) {
       const sourcePath = useFrench ? frenchPath : englishPath;
       const rawSourceText = readPinned(repository, sourcePath);
       const sourceText = stripFrontmatter(rawSourceText);
-      const body = rewriteLinks(sourceText, repository, sourcePath).trim();
+      const body = rewriteLinks(sourceText, repository, sourcePath, { key, slug }).trim();
       const localeTitle = locale === 'fr' ? (entry.titleFr ?? entry.title) : entry.title;
       const englishOnly = locale === 'fr' && !frenchPath;
       const sourceLanguage = useFrench ? 'fr' : 'en';
