@@ -17,3 +17,13 @@ The CLI pull path is read-only with respect to Studio releases. The local MCP br
 ## Test the boundary
 
 Use a staging release and representative inputs. Confirm failure behavior and decision-record delivery with the operators who own both services. See [Runtime configuration](../evidence/runtime/configuration/) for endpoint and queue settings.
+
+## Identity providers
+
+Studio signs people in with its own accounts or through the organisation's identity provider over OpenID Connect. One provider group can be mapped to Studio's administrators, and password sign-in can be turned off once the provider is configured. The [installation guide](../evidence/installation/) lists the `DONKA_OIDC_*` settings and the callback address to register with the provider.
+
+## CLI and CI/CD
+
+- The [CI templates](../evidence/cli/ci-templates/) pull a release into a pipeline with a read-only token and fail when its digest does not match.
+- The [generated command reference](../reference/cli/) lists every command and option of this version's CLI.
+- The [MCP bridge](../evidence/cli/mcp/) connects AI tools to decision evaluation on the developer's machine; Studio's editor does not connect to it yet.

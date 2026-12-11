@@ -4,8 +4,14 @@
       "directory": "studio",
       "url": "https://github.com/youmssi/donka",
       "artifacts": [
-        { "path": "docs/performance.json", "output": "performance-baseline.json" },
-        { "path": ".env.example", "output": "studio-configuration.env" }
+        {
+          "path": "docs/performance.json",
+          "output": "performance-baseline.json"
+        },
+        {
+          "path": ".env.example",
+          "output": "studio-configuration.env"
+        }
       ],
       "files": [
         {
@@ -35,17 +41,104 @@
           "titleFr": "Questionnaire de sécurité",
           "translatedPath": "docs/security/questionnaire.fr.md"
         },
-        { "path": "docs/security/asvs.md", "slug": "security/asvs", "title": "OWASP ASVS self-assessment" },
-        { "path": "docs/security/compliance.md", "slug": "security/compliance", "title": "Compliance mappings" },
-        { "path": "docs/security/threat-model.md", "slug": "security/threat-model", "title": "Threat model" },
-        { "path": "docs/security/ssdf.md", "slug": "security/ssdf", "title": "NIST SSDF self-assessment" },
-        { "path": "docs/security/supply-chain.md", "slug": "security/supply-chain", "title": "Software supply chain" },
-        { "path": "docs/security/wcag.md", "slug": "security/wcag", "title": "Accessibility assessment" },
-        { "path": "docs/security/pci-dss-scope.md", "slug": "security/pci-dss-scope", "title": "PCI DSS scope" },
+        {
+          "path": "docs/security/asvs.md",
+          "slug": "security/asvs",
+          "title": "OWASP ASVS self-assessment"
+        },
+        {
+          "path": "docs/security/compliance.md",
+          "slug": "security/compliance",
+          "title": "Compliance mappings"
+        },
+        {
+          "path": "docs/security/threat-model.md",
+          "slug": "security/threat-model",
+          "title": "Threat model"
+        },
+        {
+          "path": "docs/security/ssdf.md",
+          "slug": "security/ssdf",
+          "title": "NIST SSDF self-assessment"
+        },
+        {
+          "path": "docs/security/supply-chain.md",
+          "slug": "security/supply-chain",
+          "title": "Software supply chain"
+        },
+        {
+          "path": "docs/security/wcag.md",
+          "slug": "security/wcag",
+          "title": "Accessibility assessment"
+        },
+        {
+          "path": "docs/security/pci-dss-scope.md",
+          "slug": "security/pci-dss-scope",
+          "title": "PCI DSS scope"
+        },
         {
           "path": "docs/security/penetration-test-scope.md",
           "slug": "security/penetration-test-scope",
           "title": "Penetration test scope"
+        },
+        {
+          "path": "packs/README.md",
+          "slug": "packs",
+          "title": "Starter packs",
+          "titleFr": "Packs de démarrage"
+        },
+        {
+          "path": "packs/retail-credit/guide.md",
+          "slug": "packs/retail-credit",
+          "title": "Retail credit pack",
+          "titleFr": "Pack crédit aux particuliers",
+          "translatedPath": "packs/retail-credit/guide.fr.md"
+        },
+        {
+          "path": "packs/sme-treasury/guide.md",
+          "slug": "packs/sme-treasury",
+          "title": "SME treasury pack",
+          "titleFr": "Pack trésorerie des PME",
+          "translatedPath": "packs/sme-treasury/guide.fr.md"
+        },
+        {
+          "path": "packs/kyc-risk-rating/guide.md",
+          "slug": "packs/kyc-risk-rating",
+          "title": "KYC risk rating pack",
+          "titleFr": "Pack notation du risque KYC",
+          "translatedPath": "packs/kyc-risk-rating/guide.fr.md"
+        },
+        {
+          "path": "packs/mobile-money-limits/guide.md",
+          "slug": "packs/mobile-money-limits",
+          "title": "Mobile money limits pack",
+          "titleFr": "Pack plafonds mobile money",
+          "translatedPath": "packs/mobile-money-limits/guide.fr.md"
+        },
+        {
+          "path": "docs/adr/001-separate-studio-and-runtime.md",
+          "slug": "decisions/001",
+          "title": "ADR 001: Studio and Runtime are separate"
+        },
+        {
+          "path": "docs/adr/002-static-web-same-origin-session.md",
+          "slug": "decisions/002",
+          "title": "ADR 002: Same-origin web session"
+        },
+        {
+          "path": "docs/adr/003-single-engine-version-behind-a-trait.md",
+          "slug": "decisions/003",
+          "title": "ADR 003: One engine version"
+        },
+        {
+          "path": "docs/adr/007-sessions-on-our-own-pool.md",
+          "slug": "decisions/007",
+          "title": "ADR 007: Sessions on Studio's own database"
+        },
+        {
+          "path": "docs/adr/008-hardware-matched-performance-baselines.md",
+          "slug": "decisions/008",
+          "title": "ADR 008: Hardware-matched performance baselines"
         }
       ]
     },
@@ -53,21 +146,57 @@
       "directory": "donka-runtime",
       "url": "https://github.com/youmssi/donka-runtime",
       "files": [
-        { "path": "docs/configuration.md", "slug": "runtime/configuration", "title": "Runtime configuration" },
-        { "path": "docs/connectors.md", "slug": "runtime/connectors", "title": "Connectors" },
-        { "path": "docs/contracts.md", "slug": "runtime/contracts", "title": "Contracts" },
-        { "path": "docs/decision-log.md", "slug": "runtime/decision-log", "title": "Decision log" },
-        { "path": "docs/rules-openapi.md", "slug": "runtime/rules-openapi", "title": "Rules API" }
+        {
+          "path": "docs/configuration.md",
+          "slug": "runtime/configuration",
+          "title": "Runtime configuration"
+        },
+        {
+          "path": "docs/connectors.md",
+          "slug": "runtime/connectors",
+          "title": "Connectors"
+        },
+        {
+          "path": "docs/contracts.md",
+          "slug": "runtime/contracts",
+          "title": "Contracts"
+        },
+        {
+          "path": "docs/decision-log.md",
+          "slug": "runtime/decision-log",
+          "title": "Decision log"
+        },
+        {
+          "path": "docs/rules-openapi.md",
+          "slug": "runtime/rules-openapi",
+          "title": "Rules API"
+        }
       ]
     },
     "cli": {
       "directory": "donka-cli",
       "url": "https://github.com/youmssi/donka-cli",
       "files": [
-        { "path": "docs/pull.md", "slug": "cli/pull", "title": "CLI release sync" },
-        { "path": "docs/form.md", "slug": "cli/form", "title": "CLI form validation" },
-        { "path": "docs/ci-templates.md", "slug": "cli/ci-templates", "title": "CI templates" },
-        { "path": "docs/mcp.md", "slug": "cli/mcp", "title": "MCP bridge" }
+        {
+          "path": "docs/pull.md",
+          "slug": "cli/pull",
+          "title": "CLI release sync"
+        },
+        {
+          "path": "docs/form.md",
+          "slug": "cli/form",
+          "title": "CLI form validation"
+        },
+        {
+          "path": "docs/ci-templates.md",
+          "slug": "cli/ci-templates",
+          "title": "CI templates"
+        },
+        {
+          "path": "docs/mcp.md",
+          "slug": "cli/mcp",
+          "title": "MCP bridge"
+        }
       ]
     }
   }

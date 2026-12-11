@@ -1,0 +1,36 @@
+---
+title: Operate Donka
+description: Install, upgrade, back up, rotate secrets and monitor an installation.
+---
+
+Operators run Studio, one or more Runtimes and PostgreSQL on infrastructure the customer controls. The [installation guide](../evidence/installation/) is the reference for every step below; this page shows where each task lives.
+
+## Install
+
+[Install](../evidence/installation/#1-install) with `donka-admin init`, from the published and signed images or without internet access.
+
+## Check each deploy
+
+Run the [smoke test](../evidence/installation/#2-smoke-test-after-each-deploy) after every deploy. Load balancers health-check each Runtime on `GET /api/health`; Studio answers on `/health` and `/ready` under its API base path (normally `/api/v1/health`).
+
+## Back up and restore
+
+[Back up](../evidence/installation/#3-back-up) the database and the release volume. The restore was rehearsed on demo data; the result is on [Trust and security](../trust/).
+
+## Upgrade
+
+[Upgrade](../evidence/installation/#4-upgrade) with `donka-admin upgrade`, which verifies the new images' signatures, checks the versions are compatible and backs up the installation before it changes anything.
+
+## Rotate secrets
+
+[Rotate secrets](../evidence/installation/#5-rotate-secrets) from secret files rather than environment values. The Runtime's own settings are in its [configuration guide](../evidence/runtime/configuration/).
+
+## Monitor
+
+- Service health: `GET /api/health` on each Runtime, `/api/v1/health` and `/api/v1/ready` on Studio with the default base path.
+- Decisions: [watching the population](../evidence/installation/#watching-the-population-dnk-57) shows the decision mix week by week and how far the population has moved since a reference period.
+- Decision records: the Runtime's [decision log](../evidence/runtime/decision-log/) describes its bounded buffer and what happens while Studio is unreachable.
+
+## Scale out
+
+[Run two Runtimes or more and your own PostgreSQL](../evidence/installation/#6-two-runtimes-or-more-and-a-postgresql-of-your-own) behind your load balancer.

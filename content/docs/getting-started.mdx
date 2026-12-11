@@ -16,3 +16,11 @@ Donka runs on infrastructure you operate. Begin with a test or staging installat
 ## Before production
 
 Agree on the host, domain, backup destination, secret handling and approval roles with the customer owner. Test a release in staging. A production release still requires the normal approval flow. The restore rehearsal evidence is summarized on [Trust and security](../trust/).
+
+## From a pack to production
+
+1. **Import a pack.** An administrator opens **Projects → From a pack** and chooses one of the [starter packs](../evidence/packs/), under the project name and key of their choice.
+2. **Adapt it to your policy.** Each pack's guide lists the thresholds and rules to confirm. Change the decisions in Studio and keep the test scenarios passing.
+3. **Save a version and assemble a release.** A release is immutable: what was tested is what is published.
+4. **Deploy to staging.** Point a staging Runtime at the release and send representative requests.
+5. **Approve and deploy to production.** Another owner approves the production deployment; the author cannot approve their own release.

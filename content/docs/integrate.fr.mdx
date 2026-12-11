@@ -17,3 +17,13 @@ Le parcours de récupération du CLI est en lecture seule pour les publications 
 ## Tester les limites
 
 Utilisez une publication de préproduction et des entrées représentatives. Vérifiez les comportements d’échec et la livraison des enregistrements avec les responsables des deux services. Consultez la [configuration du Runtime](../evidence/runtime/configuration/) pour les paramètres des points de terminaison et de la file d’attente.
+
+## Fournisseurs d’identité
+
+Studio connecte les personnes avec ses propres comptes ou par le fournisseur d’identité de l’organisation, en OpenID Connect. Un groupe du fournisseur peut correspondre aux administrateurs de Studio, et la connexion par mot de passe peut être désactivée une fois le fournisseur configuré. Le [guide d’installation](../evidence/installation/) liste les paramètres `DONKA_OIDC_*` et l’adresse de retour à déclarer auprès du fournisseur.
+
+## CLI et CI/CD
+
+- Les [modèles de CI](../evidence/cli/ci-templates/) récupèrent une publication dans un pipeline avec un jeton en lecture seule et échouent si son empreinte ne correspond pas.
+- La [référence des commandes générée](../reference/cli/) liste chaque commande et option du CLI de cette version.
+- Le [pont MCP](../evidence/cli/mcp/) relie des outils d’IA à l’évaluation des décisions sur le poste du développeur ; l’éditeur de Studio ne s’y connecte pas encore.
