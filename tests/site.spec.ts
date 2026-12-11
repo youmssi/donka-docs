@@ -1,16 +1,36 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const developmentSources = JSON.parse(readFileSync('release-manifest.json', 'utf8')).versions.find(
-  (version: { id: string }) => version.id === 'development',
-).repositories;
+interface Pin {
+  ref: string;
+  tag: string | null;
+}
+interface ManifestVersion {
+  id: string;
+  repositories: Record<'studio' | 'runtime' | 'cli', Pin>;
+}
+const releases = JSON.parse(readFileSync('release-manifest.json', 'utf8')) as {
+  current: string;
+  versions: ManifestVersion[];
+};
+const current = releases.versions.find((version) => version.id === releases.current)!;
+const currentSources = current.repositories;
+// Another version, published under /v/<id>/ next to the current one.
+const older = releases.versions.find((version) => version.id !== releases.current)!;
+
+/** A pin as the source manifest records it: the tag, or the commit for a development snapshot. */
+function expectPinned(recorded: { tag: string | null; commit: string }, pin: Pin) {
+  if (pin.tag) expect(recorded.tag).toBe(pin.tag);
+  else expect(recorded.commit).toBe(pin.ref);
+  expect(recorded.commit).toMatch(/^[0-9a-f]{40}$/);
+}
 
 const copy = {
   en: {
     home: 'Understand how Donka fits together.',
     discover: 'Discover Donka',
     diagram: 'How Donka connects',
-    planned: 'Phase 2 · planned',
+    planned: 'Phase 2 · not yet released',
     search: 'Open Search',
     searchPlaceholder: 'Search',
     noResults: 'No results found',
@@ -24,7 +44,7 @@ const copy = {
     home: 'Comprendre comment Donka s’assemble.',
     discover: 'Découvrir Donka',
     diagram: 'Les connexions de Donka',
-    planned: 'Phase 2 · prévu',
+    planned: 'Phase 2 · pas encore publié',
     search: 'Ouvrir la recherche',
     searchPlaceholder: 'Rechercher',
     noResults: 'Aucun résultat',
@@ -62,7 +82,7 @@ test('read the diagram, navigate documentation and search in the current languag
     name: locale === 'fr' ? 'Télécharger le PDF français' : 'Download the English PDF',
   });
   const pdfHref = await pdf.getAttribute('href');
-  expect(pdfHref).toBe(`/pdf/donka-development-${locale}.pdf`);
+  expect(pdfHref).toBe(`/pdf/donka-${current.id}-${locale}.pdf`);
   if (!pdfHref) throw new Error('The documentation PDF link has no target.');
   const pdfResponse = await page.request.get(new URL(pdfHref, page.url()).toString());
   expect(pdfResponse.ok()).toBe(true);
@@ -173,7 +193,7 @@ test('review trust evidence and the pinned performance baseline', async ({ page 
   );
   expect(sourceManifestResponse.ok()).toBe(true);
   const sourceManifest = await sourceManifestResponse.json();
-  expect(sourceManifest.repositories.studio.ref).toBe(developmentSources.studio.ref);
+  expect(sourceManifest.repositories.studio.ref).toBe(currentSources.studio.ref);
   expect(sourceManifest.documents.length).toBeGreaterThan(0);
   await expect(page.getByRole('heading', { level: 1, name: trustTitle })).toBeVisible();
   await expect(page.getByText(/self-assessment|autoévaluation/i).first()).toBeVisible();
@@ -221,10 +241,10 @@ test('review references generated from the curated source set', async ({ page },
   const manifestResponse = await page.request.get('/evidence/source-manifest.json');
   expect(manifestResponse.ok()).toBe(true);
   const manifest = await manifestResponse.json();
-  expect(manifest.version.id).toBe('development');
-  expect(manifest.repositories.studio.commit).toBe(developmentSources.studio.ref);
-  expect(manifest.repositories.runtime.commit).toBe(developmentSources.runtime.ref);
-  expect(manifest.repositories.cli.commit).toBe(developmentSources.cli.ref);
+  expect(manifest.version.id).toBe(current.id);
+  expectPinned(manifest.repositories.studio, currentSources.studio);
+  expectPinned(manifest.repositories.runtime, currentSources.runtime);
+  expectPinned(manifest.repositories.cli, currentSources.cli);
 
   await page.goto(`/${locale}/docs/reference/studio-api/`);
   await expect(
@@ -244,4 +264,50 @@ test('review references generated from the curated source set', async ({ page },
 
   await page.goto(`/${locale}/docs/reference/artifact-format/`);
   await expect(page.getByRole('heading', { level: 1, name: /Artifact format|Format des artefacts/ })).toBeVisible();
+});
+
+test('move to another version and read it from its own pinned sources', async ({ page }, testInfo) => {
+  const { locale } = testInfo.project.metadata as { locale: 'en' | 'fr' };
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto(`/${locale}/`);
+  const menu = page.locator('main .version-menu');
+  await menu.locator('summary').click();
+  await menu.getByRole('link', { name: new RegExp(locale === 'fr' ? 'Développement' : 'Development') }).click();
+  await expect(page).toHaveURL(new RegExp(`/v/${older.id}/${locale}/$`));
+  await expect(page.getByRole('heading', { level: 1, name: copy[locale].home })).toBeVisible();
+  await expect(page.locator('main .version-menu summary')).toContainText(
+    locale === 'fr' ? 'Développement' : 'Development',
+  );
+
+  const pdf = page.getByRole('link', {
+    name: locale === 'fr' ? 'Télécharger le PDF français' : 'Download the English PDF',
+  });
+  const pdfHref = await pdf.getAttribute('href');
+  expect(pdfHref).toBe(`/v/${older.id}/pdf/donka-${older.id}-${locale}.pdf`);
+  const pdfResponse = await page.request.get(new URL(pdfHref!, page.url()).toString());
+  expect((await pdfResponse.body()).subarray(0, 4).toString()).toBe('%PDF');
+
+  const manifestResponse = await page.request.get(`/v/${older.id}/evidence/source-manifest.json`);
+  const manifest = await manifestResponse.json();
+  expect(manifest.version.id).toBe(older.id);
+  expectPinned(manifest.repositories.studio, older.repositories.studio);
+
+  // Links inside the version keep to it.
+  await page.getByRole('link', { name: copy[locale].discover, exact: true }).first().click();
+  await expect(page).toHaveURL(new RegExp(`/v/${older.id}/${locale}/docs/$`));
+  await page.getByRole('link', { name: 'Architecture', exact: true }).last().click();
+  await expect(page).toHaveURL(new RegExp(`/v/${older.id}/${locale}/docs/architecture/$`));
+  await fitsViewport(page);
+
+  // And back to the current version from the navigation bar.
+  await page.goto(`/v/${older.id}/${locale}/`);
+  await page.locator('main .version-menu summary').click();
+  await page
+    .locator('main .version-menu')
+    .getByRole('link', { name: new RegExp(`^${current.id}`) })
+    .click();
+  await expect(page).toHaveURL(new RegExp(`127\\.0\\.0\\.1:\\d+/${locale}/$`));
+  expect(errors).toEqual([]);
 });

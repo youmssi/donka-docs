@@ -5,6 +5,8 @@ import { messages } from './messages';
 import { i18n } from './i18n';
 import Image from 'next/image';
 import { ReadyThemeSwitch } from '@/components/theme-switch';
+import { VersionMenu } from '@/components/version-menu';
+import { asset } from './version';
 
 export const translations = i18n
   .translations()
@@ -61,7 +63,7 @@ export function baseOptions(locale: string): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <Image src="/donka-mark.svg" alt="" width={24} height={24} unoptimized />
+          <Image src={asset('/donka-mark.svg')} alt="" width={24} height={24} unoptimized />
           {appName}
         </>
       ),
@@ -69,7 +71,10 @@ export function baseOptions(locale: string): BaseLayoutProps {
     },
     i18n: true,
     slots: { themeSwitch: ReadyThemeSwitch },
-    links: [{ text: messages[locale === 'fr' ? 'fr' : 'en'].documentation, url: `/${locale}/docs/` }],
+    links: [
+      { text: messages[locale === 'fr' ? 'fr' : 'en'].documentation, url: `/${locale}/docs/` },
+      { type: 'custom', children: <VersionMenu lang={locale === 'fr' ? 'fr' : 'en'} /> },
+    ],
     githubUrl: repositoryUrl,
   };
 }

@@ -1,24 +1,25 @@
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readManifest, selectVersion } from './docs-version.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const releaseManifest = JSON.parse(await readFile(path.join(root, 'release-manifest.json'), 'utf8'));
-const version = releaseManifest.versions.find((entry) => entry.id === releaseManifest.current);
-if (!version) throw new Error(`Unknown current documentation version: ${releaseManifest.current}`);
-if (!/^[a-z0-9][a-z0-9._-]*$/.test(version.id)) throw new Error(`Invalid documentation version id: ${version.id}`);
+const { version, basePath } = selectVersion(await readManifest());
+// The site being exported: `out` for one version, or the assembled site where this version sits
+// under its base path (scripts/build-site.mjs).
+const site = path.resolve(root, process.env.DONKA_DOCS_SITE_DIR ?? 'out');
 
 const port = 4177;
 const server = spawn(
   process.execPath,
-  [path.join(root, 'node_modules/serve/build/main.js'), 'out', '--listen', `tcp://127.0.0.1:${port}`, '--no-clipboard'],
+  [path.join(root, 'node_modules/serve/build/main.js'), site, '--listen', `tcp://127.0.0.1:${port}`, '--no-clipboard'],
   { cwd: root, stdio: 'ignore' },
 );
 let browser;
 try {
-  const baseUrl = `http://127.0.0.1:${port}`;
+  const baseUrl = `http://127.0.0.1:${port}${basePath}`;
   let ready = false;
   for (let attempt = 0; attempt < 80; attempt += 1) {
     try {
@@ -31,7 +32,7 @@ try {
   if (!ready) throw new Error('The static documentation export did not start for PDF generation.');
 
   browser = await chromium.launch({ headless: true });
-  const output = path.join(root, 'out', 'pdf');
+  const output = path.join(site, `.${basePath}`, 'pdf');
   await mkdir(output, { recursive: true });
   for (const locale of ['en', 'fr']) {
     const page = await browser.newPage({ locale, colorScheme: 'light' });

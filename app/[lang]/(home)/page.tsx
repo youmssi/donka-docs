@@ -2,18 +2,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArchitectureDiagram } from '@/components/architecture-diagram';
 import { isLocale, messages } from '@/lib/messages';
-import releaseManifest from '@/release-manifest.json';
+import { VersionMenu } from '@/components/version-menu';
+import { asset, version } from '@/lib/version';
 
 export default async function HomePage(props: PageProps<'/[lang]'>) {
   const { lang } = await props.params;
   if (!isLocale(lang)) notFound();
   const t = messages[lang];
-  const currentVersion = releaseManifest.versions.find((version) => version.id === releaseManifest.current);
-  if (!currentVersion) throw new Error(`Unknown current documentation version: ${releaseManifest.current}`);
   return (
     <main id="main-content" className="home-content">
       <header className="home-intro">
-        <p className="version-label">{currentVersion.label[lang]}</p>
+        <VersionMenu lang={lang} />
         <h1>{t.title}</h1>
         <p className="home-lead">{t.lead}</p>
         <Link className="primary-link" href={`/${lang}/docs/`}>
@@ -39,9 +38,9 @@ export default async function HomePage(props: PageProps<'/[lang]'>) {
           </div>
         </dl>
       </section>
-      <p className="version-note">{t.versionNote}</p>
+      <p className="version-note">{version.releasedAt ? t.versionNote : t.developmentNote}</p>
       <p>
-        <a href={`/pdf/donka-${currentVersion.id}-${lang}.pdf`} download>
+        <a href={asset(`/pdf/donka-${version.id}-${lang}.pdf`)} download>
           {t.pdf}
         </a>
       </p>

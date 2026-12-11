@@ -5,6 +5,7 @@ import { translations } from '@/lib/layout.shared';
 import { isLocale, messages } from '@/lib/messages';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { asset } from '@/lib/version';
 import '../global.css';
 
 export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
@@ -34,6 +35,6 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   return {
     title: { default: `Donka · ${messages[lang].documentation}`, template: '%s · Donka' },
     description: messages[lang].lead,
-    icons: { icon: '/donka-mark.svg' },
+    icons: { icon: asset('/donka-mark.svg') },
   };
 }

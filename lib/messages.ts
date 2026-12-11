@@ -1,7 +1,6 @@
 export const messages = {
   en: {
     documentation: 'Documentation',
-    development: 'Development version',
     title: 'Understand how Donka fits together.',
     lead: 'Author business rules in Studio, serve decisions through the Runtime, and keep the evidence needed to review them.',
     read: 'Discover Donka',
@@ -20,16 +19,18 @@ export const messages = {
     connectorFlow: 'Runtime → allowed external systems: connector requests',
     related: 'Connected tools and references',
     docs: 'Documentation and API reference',
-    docsDetail: 'Guides and API contracts. Release references and the installed API explorer are planned.',
+    docsDetail:
+      'Guides and API references assembled from each release. Each installation serves its API explorer at /api/docs.',
     cli: 'donka CLI and MCP bridge',
     cliDetail:
       'Pull releases and input contracts from Studio. The local MCP bridge is separate; Studio integration is planned.',
     fieldkit: 'Fieldkit',
-    fieldkitDetail: 'Planned for Phase 2: forms connected to the same input contracts.',
-    roadmap: 'Phase 2 · planned',
+    fieldkitDetail: 'Phase 2: forms drawn from the same input contracts, not yet released.',
+    roadmap: 'Phase 2 · not yet released',
     pdf: 'Download the English PDF',
-    versionNote:
-      'This snapshot pins exact Studio, Runtime and CLI commits. Historic version selection will be available when a complete tagged release set exists.',
+    versionNote: 'This version assembles the tagged Studio, Runtime and CLI releases it names.',
+    developmentNote: 'This development snapshot pins exact Studio, Runtime and CLI commits; it is not a release.',
+    version: 'Version',
     nextTitle: 'Start with the essentials',
     overviewDetail: 'What each product does and who uses it.',
     architectureDetail: 'The data flows, responsibilities and boundaries.',
@@ -37,7 +38,6 @@ export const messages = {
   },
   fr: {
     documentation: 'Documentation',
-    development: 'Version de développement',
     title: 'Comprendre comment Donka s’assemble.',
     lead: 'Écrivez les règles métier dans Studio, servez les décisions avec le Runtime et conservez les preuves nécessaires à leur examen.',
     read: 'Découvrir Donka',
@@ -56,16 +56,19 @@ export const messages = {
     connectorFlow: 'Runtime → systèmes externes autorisés : appels de connecteurs',
     related: 'Outils et références associés',
     docs: 'Documentation et référence API',
-    docsDetail: 'Guides et contrats API. Les références des publications et l’explorateur API installé sont prévus.',
+    docsDetail:
+      'Guides et références API assemblés à chaque publication. Chaque installation sert son explorateur API sur /api/docs.',
     cli: 'CLI donka et pont MCP',
     cliDetail:
       'Récupérer les publications et contrats d’entrée de Studio. Le pont MCP local est distinct ; son intégration à Studio est prévue.',
     fieldkit: 'Fieldkit',
-    fieldkitDetail: 'Prévu en Phase 2 : des formulaires reliés aux mêmes contrats d’entrée.',
-    roadmap: 'Phase 2 · prévu',
+    fieldkitDetail: 'Phase 2 : des formulaires tirés des mêmes contrats d’entrée, pas encore publiés.',
+    roadmap: 'Phase 2 · pas encore publié',
     pdf: 'Télécharger le PDF français',
-    versionNote:
-      'Cet instantané épingle les commits exacts de Studio, Runtime et CLI. La sélection des versions antérieures sera disponible lorsqu’un ensemble complet de publications taguées existera.',
+    versionNote: 'Cette version assemble les publications étiquetées de Studio, Runtime et CLI qu’elle nomme.',
+    developmentNote:
+      'Cet instantané de développement épingle les commits exacts de Studio, Runtime et CLI ; ce n’est pas une publication.',
+    version: 'Version',
     nextTitle: 'Commencer par l’essentiel',
     overviewDetail: 'Le rôle de chaque produit et de ses utilisateurs.',
     architectureDetail: 'Les flux, les responsabilités et les frontières.',

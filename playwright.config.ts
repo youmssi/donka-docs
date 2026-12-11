@@ -33,7 +33,8 @@ export default defineConfig({
     ),
   ),
   webServer: {
-    command: 'node node_modules/serve/build/main.js out --listen tcp://127.0.0.1:4176 --no-clipboard',
+    // The assembled site (pnpm build:site): every version, the current one at the root.
+    command: 'node node_modules/serve/build/main.js site --listen tcp://127.0.0.1:4176 --no-clipboard',
     url: 'http://127.0.0.1:4176/en/',
     reuseExistingServer: false,
   },
