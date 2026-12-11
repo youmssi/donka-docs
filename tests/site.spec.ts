@@ -272,12 +272,12 @@ test('move to another version and read it from its own pinned sources', async ({
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto(`/${locale}/`);
-  const menu = page.locator('main .version-menu');
+  const menu = page.locator('#main-content .version-menu');
   await menu.locator('summary').click();
   await menu.getByRole('link', { name: new RegExp(locale === 'fr' ? 'Développement' : 'Development') }).click();
   await expect(page).toHaveURL(new RegExp(`/v/${older.id}/${locale}/$`));
   await expect(page.getByRole('heading', { level: 1, name: copy[locale].home })).toBeVisible();
-  await expect(page.locator('main .version-menu summary')).toContainText(
+  await expect(page.locator('#main-content .version-menu summary')).toContainText(
     locale === 'fr' ? 'Développement' : 'Development',
   );
 
@@ -301,11 +301,11 @@ test('move to another version and read it from its own pinned sources', async ({
   await expect(page).toHaveURL(new RegExp(`/v/${older.id}/${locale}/docs/architecture/$`));
   await fitsViewport(page);
 
-  // And back to the current version from the navigation bar.
+  // And back to the current version from the older version's home page.
   await page.goto(`/v/${older.id}/${locale}/`);
-  await page.locator('main .version-menu summary').click();
+  await page.locator('#main-content .version-menu summary').click();
   await page
-    .locator('main .version-menu')
+    .locator('#main-content .version-menu')
     .getByRole('link', { name: new RegExp(`^${current.id}`) })
     .click();
   await expect(page).toHaveURL(new RegExp(`127\\.0\\.0\\.1:\\d+/${locale}/$`));

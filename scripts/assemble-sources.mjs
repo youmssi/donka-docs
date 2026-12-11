@@ -196,8 +196,11 @@ const cliHelp = cliCommands.map((command) => {
   const output = execFileSync(process.execPath, ['dist/main.js', ...args], {
     cwd: cliDirectory,
     encoding: 'utf8',
+    // The reference is plain text: no terminal colours, whatever the build's environment says.
+    env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
   });
-  return { command: command.length === 0 ? 'donka' : `donka ${command.join(' ')}`, output: output.trimEnd() };
+  const plain = output.replace(/\u001b\[[0-9;]*m/g, '');
+  return { command: command.length === 0 ? 'donka' : `donka ${command.join(' ')}`, output: plain.trimEnd() };
 });
 const studioDocument = JSON.parse(studioOpenApi);
 const runtimeDocument = JSON.parse(runtimeOpenApi);
