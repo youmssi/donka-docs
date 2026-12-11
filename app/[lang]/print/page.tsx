@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { source } from '@/lib/source';
-import { isLocale, messages } from '@/lib/messages';
+import { isLocale } from '@/lib/messages';
 import { getMDXComponents } from '@/components/mdx';
+import { asset, version } from '@/lib/version';
 
 export default async function PrintPage({ params }: PageProps<'/[lang]/print'>) {
   const { lang } = await params;
@@ -12,7 +13,7 @@ export default async function PrintPage({ params }: PageProps<'/[lang]/print'>) 
     <main className="print-document">
       <header>
         <h1>Donka</h1>
-        <p>{messages[lang].development}</p>
+        <p>{version.label[lang]}</p>
       </header>
       {pages.map((page) => {
         const MDX = page.data.body;
@@ -43,7 +44,7 @@ export default async function PrintPage({ params }: PageProps<'/[lang]/print'>) 
               new RegExp(`^${localePrefix}/docs/docs(?=/|$)`),
               `${localePrefix}/docs`,
             );
-            return <a href={`${target.pathname}${target.search}${target.hash}`} {...props} />;
+            return <a href={asset(`${target.pathname}${target.search}${target.hash}`)} {...props} />;
           },
         });
         return (

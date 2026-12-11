@@ -17,6 +17,7 @@
 /artifacts/
 /.next/
 /out/
+/site/
 /build
 *.tsbuildinfo
 

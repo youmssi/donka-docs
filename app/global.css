@@ -54,15 +54,44 @@ button:focus-visible {
 .home-intro {
   max-width: 48rem;
 }
-.version-label,
+.version-menu > summary,
 .phase-label {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.version-label {
+.version-menu {
+  position: relative;
+}
+.version-menu > summary {
+  cursor: pointer;
   color: var(--color-fd-primary);
+  padding: 0.25rem 0;
+}
+.home-intro .version-menu {
   margin-bottom: 1rem;
+}
+.version-menu > ul {
+  position: absolute;
+  z-index: 40;
+  min-width: 12rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.5rem;
+  background: var(--color-fd-popover);
+  color: var(--color-fd-popover-foreground);
+}
+.version-menu > ul a {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+.version-menu > ul a:hover,
+.version-menu > ul a[aria-current='page'] {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-accent-foreground);
 }
 .home-intro h1 {
   font-size: clamp(2rem, 5vw, 3.25rem);

@@ -16,7 +16,8 @@
     "test": "node --test scripts/*.test.mjs",
     "audit:security": "pnpm audit --audit-level high",
     "test:e2e": "playwright test",
-    "test:e2e:release": "node scripts/test-release.mjs"
+    "test:e2e:release": "node scripts/test-release.mjs",
+    "build:site": "node scripts/build-site.mjs"
   },
   "dependencies": {
     "fumadocs-core": "16.19.0",

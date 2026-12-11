@@ -1,9 +1,34 @@
 {
-  "current": "development",
+  "current": "0.2",
   "versions": [
     {
+      "id": "0.2",
+      "label": {
+        "en": "0.2 · Studio 0.2.0",
+        "fr": "0.2 · Studio 0.2.0"
+      },
+      "releasedAt": "2026-12-11",
+      "repositories": {
+        "studio": {
+          "ref": "v0.2.0",
+          "tag": "v0.2.0"
+        },
+        "runtime": {
+          "ref": "v1.29.1",
+          "tag": "v1.29.1"
+        },
+        "cli": {
+          "ref": "v0.4.0",
+          "tag": "v0.4.0"
+        }
+      }
+    },
+    {
       "id": "development",
-      "label": { "en": "Development", "fr": "Développement" },
+      "label": {
+        "en": "Development",
+        "fr": "Développement"
+      },
       "releasedAt": null,
       "repositories": {
         "studio": {

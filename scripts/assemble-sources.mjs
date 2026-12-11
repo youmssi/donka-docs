@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectVersion } from './docs-version.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = path.join(root, 'content-sources.json');
@@ -14,10 +15,8 @@ const referenceArtifactRoot = path.join(root, 'public', 'reference');
 const repoRoot = path.resolve(process.env.DONKA_DOCS_SOURCES_DIR ?? path.join(root, '..'));
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const releaseManifest = JSON.parse(await readFile(releaseManifestPath, 'utf8'));
-const selectedVersion = releaseManifest.versions.find((version) => version.id === releaseManifest.current);
-if (!selectedVersion) throw new Error(`Unknown current documentation version: ${releaseManifest.current}`);
-if (!/^[a-z0-9][a-z0-9._-]*$/.test(selectedVersion.id))
-  throw new Error(`Invalid documentation version id: ${selectedVersion.id}`);
+const { version: selectedVersion } = selectVersion(releaseManifest);
+const tagged = Object.values(selectedVersion.repositories ?? {}).every((release) => release?.tag);
 for (const [key, repository] of Object.entries(manifest.repositories)) {
   const release = selectedVersion.repositories?.[key];
   if (!release || (release.tag === null ? !/^[a-f0-9]{40}$/.test(release.ref) : release.ref !== release.tag)) {
@@ -197,8 +196,11 @@ const cliHelp = cliCommands.map((command) => {
   const output = execFileSync(process.execPath, ['dist/main.js', ...args], {
     cwd: cliDirectory,
     encoding: 'utf8',
+    // The reference is plain text: no terminal colours, whatever the build's environment says.
+    env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
   });
-  return { command: command.length === 0 ? 'donka' : `donka ${command.join(' ')}`, output: output.trimEnd() };
+  const plain = output.replace(/\u001b\[[0-9;]*m/g, '');
+  return { command: command.length === 0 ? 'donka' : `donka ${command.join(' ')}`, output: plain.trimEnd() };
 });
 const studioDocument = JSON.parse(studioOpenApi);
 const runtimeDocument = JSON.parse(runtimeOpenApi);
@@ -244,7 +246,7 @@ Object.assign(generatedReferences, {
   'index.fr.mdx': `${generatedReferences['index.fr.mdx']}\n- [Variables de configuration](configuration)\n- [Format des artefacts](artifact-format)\n- [Notes de version](release-notes)\n`,
   'configuration.mdx': studioConfigurationPage,
   'configuration.fr.mdx': studioConfigurationPageFr,
-  'release-notes.mdx': `---\ntitle: Release notes\n---\n\nDonka products release independently. Published versions link to their product release pages. This current development snapshot uses pinned commits.\n\n${Object.entries(
+  'release-notes.mdx': `---\ntitle: Release notes\n---\n\nDonka products release independently. Published versions link to their product release pages. ${tagged ? `This version assembles the tagged releases below.` : `This development snapshot uses pinned commits.`}\n\n${Object.entries(
     manifest.repositories,
   )
     .map(
@@ -252,7 +254,7 @@ Object.assign(generatedReferences, {
         `- [${key} ${repository.tag ?? 'Development'}](${repository.tag ? `${repository.url}/releases/tag/${repository.tag}` : `${repository.url}/releases`})`,
     )
     .join('\n')}\n`,
-  'release-notes.fr.mdx': `---\ntitle: Notes de version\n---\n\nLes produits Donka sont publiés indépendamment. Les versions publiées renvoient vers les pages de publication de chaque produit. Cet instantané de développement utilise des commits épinglés.\n\n${Object.entries(
+  'release-notes.fr.mdx': `---\ntitle: Notes de version\n---\n\nLes produits Donka sont publiés indépendamment. Les versions publiées renvoient vers les pages de publication de chaque produit. ${tagged ? `Cette version assemble les publications étiquetées ci-dessous.` : `Cet instantané de développement utilise des commits épinglés.`}\n\n${Object.entries(
     manifest.repositories,
   )
     .map(
