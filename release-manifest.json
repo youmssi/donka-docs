@@ -1,6 +1,28 @@
 {
-  "current": "0.2",
+  "current": "0.3",
   "versions": [
+    {
+      "id": "0.3",
+      "label": {
+        "en": "0.3 · Studio 0.3.0",
+        "fr": "0.3 · Studio 0.3.0"
+      },
+      "releasedAt": "2026-12-17",
+      "repositories": {
+        "studio": {
+          "ref": "v0.3.0",
+          "tag": "v0.3.0"
+        },
+        "runtime": {
+          "ref": "v1.29.3",
+          "tag": "v1.29.3"
+        },
+        "cli": {
+          "ref": "v0.4.2",
+          "tag": "v0.4.2"
+        }
+      }
+    },
     {
       "id": "0.2",
       "label": {
@@ -32,15 +54,15 @@
       "releasedAt": null,
       "repositories": {
         "studio": {
-          "ref": "a3d2c973fb02a2b027f5a57abf61d935909161d0",
+          "ref": "01a925aceb2c81e54924b5ae112d3c8737be9eb5",
           "tag": null
         },
         "runtime": {
-          "ref": "a5c11c0c58454d1e7d8ae48001c2a632cf54a23a",
+          "ref": "793be5630d87b77138e56ae108ab0fe43e8fad30",
           "tag": null
         },
         "cli": {
-          "ref": "2a89192e144349688f3e028ca354696fa1dab21e",
+          "ref": "608088b9394f84c4b506b84a7b1ec61f41414810",
           "tag": null
         }
       }
