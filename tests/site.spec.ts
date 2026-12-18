@@ -16,7 +16,7 @@ const releases = JSON.parse(readFileSync('release-manifest.json', 'utf8')) as {
 const current = releases.versions.find((version) => version.id === releases.current)!;
 const currentSources = current.repositories;
 // Another version, published under /v/<id>/ next to the current one.
-const older = releases.versions.find((version) => version.id !== releases.current)!;
+const older = releases.versions.find((version) => version.id === 'development')!;
 
 /** A pin as the source manifest records it: the tag, or the commit for a development snapshot. */
 function expectPinned(recorded: { tag: string | null; commit: string }, pin: Pin) {
