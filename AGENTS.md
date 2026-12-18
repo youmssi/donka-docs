@@ -4,7 +4,8 @@ Read this file and CONTRIBUTING.md before changes. Product scope and story order
 in Studio's docs/backlog/stage-1.md, docs/ROADMAP.md and docs/delivery-plan.md.
 Follow Studio's applicable engineering principles and brand rules.
 
-- DNK-66 is built without deployment until the owner names a hosting target.
+- The site is hosted on Vercel. The Deploy workflow builds it and publishes it after each
+  push to develop; Vercel's own Git builds stay off (vercel.json).
 - One part per story branch from updated develop; open a draft PR and squash only
   when its latest checks pass and reviews are answered. Never commit to main or develop.
 - Use Conventional Commits and a standalone Refs: DNK-<n> trailer. Do not add tool
