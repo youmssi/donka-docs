@@ -6,10 +6,26 @@ Studio, Runtime and CLI refs: tags for a release, commits for the development
 snapshot. Each version is built from its own sources, with its generated
 Studio/Runtime OpenAPI and CLI references and its PDFs. The current version sits
 at the site's root and every other one under `/v/<id>/`; a version menu on every
-page links them. It does not deploy a website.
+page links them.
 
 To publish a new release, add an entry with the three tags to the top of
 `release-manifest.json` and make it `current`.
+
+## Deployment
+
+The site is hosted on Vercel. Vercel's own builder lacks Rust and Chromium, so its Git builds are
+off (`vercel.json`). After each push to `develop`, `.github/workflows/deploy.yml` runs
+`pnpm build:site` and `pnpm check:links site`, turns `site/` into Vercel's Build Output with
+`vercel build` (`deploy/vercel.json`: trailing slashes, the site's 404 page) and deploys it to
+production. It can also be run by hand from the Actions tab.
+
+It does nothing until the repository has these settings, under Secrets and variables, Actions:
+
+| Name                | Kind     | Value                                                                           |
+| ------------------- | -------- | ------------------------------------------------------------------------------- |
+| `VERCEL_ORG_ID`     | Variable | The Vercel team's ID (`team_…`), under the team's settings                      |
+| `VERCEL_PROJECT_ID` | Variable | The `donka-docs` project's ID (`prj_…`), under the project's settings           |
+| `VERCEL_TOKEN`      | Secret   | A token scoped to that team, created and entered by the Vercel account's holder |
 
 ## Development
 
@@ -60,13 +76,14 @@ authoritative.
 The link checker resolves relative and absolute internal links, assets and
 fragment targets. Its tests include missing pages, missing anchors and malformed
 URLs. Playwright runs against the actual static server, with no browser retries.
-CI retains its synthetic screenshots and reports as artifacts; it publishes no site.
+CI retains its synthetic screenshots and reports as artifacts; it publishes no site (the Deploy
+workflow does).
 
 ## What the site claims
 
 The site does not claim that a five-minute published-image install, external
 penetration test or release gate has passed.
-Hosting and domain remain the owner's decision. Read AGENTS.md and
+The domain remains the owner's decision. Read AGENTS.md and
 CONTRIBUTING.md before contributing.
 
 The Donka mark in public/donka-mark.svg follows Studio's docs/brand/README.md.

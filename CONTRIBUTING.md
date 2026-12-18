@@ -2,7 +2,7 @@
 
 The development branch is develop. Each DNK-66 part gets its own dnk-66-<slug>
 branch and draft PR. Finish the current part before starting the next.
-Nothing is deployed by this repository's CI.
+CI deploys nothing. After a merge to develop, the Deploy workflow publishes the site (README).
 
 Use Node 22 or later and pnpm 10.33.0. Install with pnpm install --frozen-lockfile.
 Inside the Donka workspace, use node ../.tools/node_modules/pnpm/bin/pnpm.cjs

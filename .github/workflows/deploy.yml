@@ -1,0 +1,63 @@
+name: Deploy
+
+# Publishes the documentation site to Vercel after every push to develop. The site is built here,
+# like CI builds it: every version of release-manifest.json from its own pinned sources, which
+# needs Rust (the Runtime's OpenAPI document) and Chromium (the PDFs), which Vercel's own build
+# does not have. Vercel only serves the result, so its Git builds are turned off (vercel.json).
+#
+# The repository's settings hold the target. Until VERCEL_PROJECT_ID is set, this does nothing:
+#   - variables VERCEL_ORG_ID and VERCEL_PROJECT_ID: the team and project IDs (not secret);
+#   - secret VERCEL_TOKEN: a token scoped to that team, entered by the Vercel account's holder.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  vercel:
+    if: vars.VERCEL_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DONKA_DOCS_SOURCES_ROOT: ${{ github.workspace }}/.sources
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Install pinned pnpm and Vercel CLI locally
+        run: |
+          npm install --prefix .tools --no-package-lock pnpm@10.33.0 vercel@68.6.0
+          echo "$PWD/.tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build:site
+      - run: pnpm check:links site
+      # Vercel's CLI turns the static site into its Build Output (with trailing-slash redirects and
+      # the site's own 404 page, deploy/vercel.json), without running any build of its own.
+      - name: Package the site for Vercel
+        run: |
+          mkdir -p .deploy/.vercel
+          cp -R site .deploy/public
+          cp deploy/vercel.json .deploy/vercel.json
+          printf '{"projectId":"%s","orgId":"%s","settings":{"framework":null,"buildCommand":null,"installCommand":"","outputDirectory":"public"}}\n' \
+            "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .deploy/.vercel/project.json
+          cd .deploy && vercel build --prod --yes
+      - name: Deploy to production
+        working-directory: .deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] || { echo "::error::The VERCEL_TOKEN secret is not set."; exit 1; }
+          url=$(vercel deploy --prebuilt --prod --yes --token "$VERCEL_TOKEN")
+          echo "Deployed $url" >> "$GITHUB_STEP_SUMMARY"
