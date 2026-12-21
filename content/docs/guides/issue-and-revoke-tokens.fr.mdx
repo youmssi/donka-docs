@@ -1,0 +1,26 @@
+---
+title: 'Émettre et révoquer des jetons Runtime'
+description: 'Donner à un appelant sa propre clé pour le Runtime, puis la reprendre.'
+---
+
+**Qui peut le faire :** Propriétaire du projet.
+
+**Aussi cherché comme :** jeton, clé, clé API, jeton d’accès, identifiant, secret, révoquer, renouveler, X-Access-Token.
+
+## Étapes
+
+1. Dans **Environnements**, dans l’environnement que l’appelant utilise, choisissez **Nouveau jeton** et donnez-lui un **Nom** qui dit qui l’utilise.
+
+   <GuideScreen guide="tokens" step={1} lang="fr" alt="Nom d’un nouveau jeton Runtime" />
+
+2. Choisissez **Nouveau jeton**, puis copiez le jeton : il n’est affiché qu’une fois, et Studio n’en garde qu’une empreinte. L’appelant l’envoie dans `X-Access-Token`.
+
+   <GuideScreen guide="tokens" step={2} lang="fr" alt="Le nouveau jeton, affiché une fois (masqué sur cette image)" />
+
+3. Pour le reprendre, choisissez **Révoquer** à côté et confirmez. Les Runtimes le refusent en moins d’une minute ; les autres jetons continuent de fonctionner.
+
+   <GuideScreen guide="tokens" step={3} lang="fr" alt="Révocation d’un jeton" />
+
+## Référence
+
+[Appeler le Runtime](../../integrate/)

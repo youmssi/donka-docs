@@ -1,0 +1,18 @@
+---
+title: 'Back up and restore'
+description: 'Keep the database, the release volume and the installation folder, and bring them back.'
+---
+
+**Who can do it:** The operator of the server, with Docker on it. Not done in Studio.
+
+**Also searched as:** backup, save, restore, recovery, disaster recovery, RPO, RTO, pg_dump, copy.
+
+## Steps
+
+1. Back up three things together: the database (`pg_dump`), the release volume and the installation folder with `secrets/`. Without the decision-log key the log cannot be read, even from a backup.
+2. Copy the backups off the server, once a day at least.
+3. To restore, stop Studio and the Runtime, restore the database and the release volume, and start them again. Then run the smoke test.
+
+## Reference
+
+[Installation: back up](../../evidence/installation/#3-back-up)

@@ -1,0 +1,26 @@
+---
+title: 'Retrouver une décision dans le journal'
+description: 'Rechercher les décisions prises par les Runtimes, en ouvrir une et la rejouer.'
+---
+
+**Qui peut le faire :** Tout membre du projet, lecteur compris.
+
+**Aussi cherché comme :** audit, historique, enregistrements, logs, rechercher une décision, référence, rejouer, trace, pourquoi refusé.
+
+## Étapes
+
+1. Ouvrez le projet, puis **Journal des décisions**. Les décisions les plus récentes viennent d’abord, 50 par page.
+
+   <GuideScreen guide="decision-records" step={1} lang="fr" alt="Le journal des décisions" />
+
+2. Recherchez par **Référence** (celle de votre système, envoyée dans `X-Donka-Reference`), **Décision**, **Résultat**, **Environnement** ou lot, et choisissez **Rechercher**.
+
+   <GuideScreen guide="decision-records" step={2} lang="fr" alt="Recherche par référence, décision et résultat" />
+
+3. Ouvrez une décision : son entrée, son résultat, sa release et sa **Trace**. **Rejouer** l’exécute de nouveau sur la même release avec les réponses de connecteurs qu’elle avait, et dit si le résultat est identique.
+
+   <GuideScreen guide="decision-records" step={3} lang="fr" alt="Une décision rejouée au résultat identique" />
+
+## Référence
+
+[Le journal des décisions](../../evidence/runtime/decision-log/)

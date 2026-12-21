@@ -1,0 +1,18 @@
+---
+title: 'Sauvegarder et restaurer'
+description: 'Garder la base, le volume des releases et le dossier d’installation, et les remettre en place.'
+---
+
+**Qui peut le faire :** L’opérateur du serveur, avec Docker. Pas dans Studio.
+
+**Aussi cherché comme :** sauvegarde, copie, restauration, reprise après sinistre, PRA, RPO, RTO, pg_dump.
+
+## Étapes
+
+1. Sauvegardez trois choses ensemble : la base (`pg_dump`), le volume des releases et le dossier d’installation avec `secrets/`. Sans la clé du journal des décisions, le journal est illisible, même depuis une sauvegarde.
+2. Copiez les sauvegardes hors du serveur, au moins une fois par jour.
+3. Pour restaurer, arrêtez Studio et le Runtime, restaurez la base et le volume des releases, et redémarrez-les. Puis lancez le test de fumée.
+
+## Référence
+
+[Installation : sauvegarder](../../evidence/installation/#3-sauvegarder)

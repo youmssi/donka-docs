@@ -1,0 +1,26 @@
+---
+title: 'Find a decision in the decision log'
+description: 'Search the decisions the Runtimes made, open one and replay it.'
+---
+
+**Who can do it:** Any member of the project, viewer included.
+
+**Also searched as:** audit, history, records, logs, search a decision, reference, replay, trace, why was it declined.
+
+## Steps
+
+1. Open the project, then **Decision log**. The newest decisions come first, 50 to a page.
+
+   <GuideScreen guide="decision-records" step={1} lang="en" alt="The decision log" />
+
+2. Search by **Reference** (your system’s own, sent as `X-Donka-Reference`), **Decision**, **Outcome**, **Environment** or batch, and choose **Search**.
+
+   <GuideScreen guide="decision-records" step={2} lang="en" alt="Searching by reference, decision and outcome" />
+
+3. Open a decision: its input, outcome, release and **Trace**. **Replay** runs it again on the same release with the connector answers it had, and says whether the result is identical.
+
+   <GuideScreen guide="decision-records" step={3} lang="en" alt="A replayed decision with an identical result" />
+
+## Reference
+
+[The decision log](../../evidence/runtime/decision-log/)

@@ -1,0 +1,18 @@
+---
+title: 'Mettre à jour Donka'
+description: 'Passer à une release plus récente, vérifiée et sauvegardée d’abord, annulée en cas d’échec.'
+---
+
+**Qui peut le faire :** L’opérateur du serveur. Studio prévient les administrateurs quand une release plus récente est publiée.
+
+**Aussi cherché comme :** mise à jour, mettre à jour, nouvelle version, correctif, migrer, donka-admin upgrade.
+
+## Étapes
+
+1. Lisez les notes de version, puis lancez `donka-admin upgrade <version>` avec l’image de la version installée, dans le dossier d’installation.
+2. Il vérifie la signature des nouvelles images, la compatibilité des versions, sauvegarde, met à jour le Runtime puis Studio, et vérifie chacun.
+3. Si une vérification échoue, il remet tout en place depuis la sauvegarde. Son rapport est dans `upgrades/`.
+
+## Référence
+
+[Installation : mettre à jour](../../evidence/installation/#4-mettre-à-jour)

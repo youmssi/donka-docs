@@ -1,0 +1,31 @@
+---
+title: 'Approve a release for production'
+description: 'Ask for a release to go to production, and approve it as a second owner.'
+---
+
+**Who can do it:** An editor or owner asks; another owner of the project approves. Nobody approves their own request.
+
+**Also searched as:** production, go live, publish to production, four eyes, maker checker, sign off, validation, rollback.
+
+## Steps
+
+1. In **Environments**, under **Production**, choose **Ask to publish** for the release. When it reads a protected field, write the **Production justification**, then choose **Ask for approval**.
+
+   <GuideScreen
+     guide="approve-production"
+     step={1}
+     lang="en"
+     alt="Asking for production approval with a justification"
+   />
+
+2. Another owner opens the request from **Approvals**: the changes, the scenarios’ results and the justification are on one page.
+
+   <GuideScreen guide="approve-production" step={2} lang="en" alt="The approval page an owner reviews" />
+
+3. They choose **Approve** and confirm. The production Runtimes take the release; **Approvals** keeps who decided and when.
+
+   <GuideScreen guide="approve-production" step={3} lang="en" alt="Confirming the approval" />
+
+## Reference
+
+[Security questionnaire](../../evidence/security/questionnaire/)

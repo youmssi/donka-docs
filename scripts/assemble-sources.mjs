@@ -4,6 +4,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectVersion } from './docs-version.mjs';
+import { guideScreens } from './guide-screens.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = path.join(root, 'content-sources.json');
@@ -368,6 +369,10 @@ const provenance = {
     sha256: item.sha256,
   })),
 };
+// The how-to guides' pictures come with the pinned Studio release (DNK-115).
+const studioTag = manifest.repositories.studio.tag;
+const screens = await guideScreens({ tag: studioTag, target: path.join(root, 'public', 'guides') });
+console.log(screens ? `Guide screens from Studio ${studioTag}.` : 'This Studio version has no guide screens.');
 const serializedProvenance = `${JSON.stringify(provenance, null, 2)}\n`;
 await writeFile(path.join(outputRoot, 'manifest.json'), serializedProvenance, 'utf8');
 await writeFile(path.join(artifactRoot, 'source-manifest.json'), serializedProvenance, 'utf8');
