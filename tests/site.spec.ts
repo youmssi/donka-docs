@@ -328,10 +328,14 @@ test('how-to guides are found by the words people use and read at phone width', 
           ['go live', 'Approve a release for production'],
         ];
   await page.goto(`/${locale}/docs/guides/`);
-  const searchButton = page.getByRole('button', {
-    name: size === 'phone' ? t.search : new RegExp(`^${t.searchPlaceholder}`),
-    exact: size === 'phone',
-  });
+  const searchButton = page
+    .getByRole('button', {
+      name: size === 'phone' ? t.search : new RegExp(`^${t.searchPlaceholder}`),
+      exact: size === 'phone',
+    })
+    // The docs layout has a search button in the header and in the sidebar; one is shown.
+    .filter({ visible: true })
+    .first();
   for (const [words, title] of searches) {
     await searchButton.click();
     await page.getByRole('dialog').getByRole('combobox').fill(words);
