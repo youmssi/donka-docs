@@ -315,7 +315,7 @@ test('move to another version and read it from its own pinned sources', async ({
 test('how-to guides are found by the words people use and read at phone width', async ({ page }, testInfo) => {
   const { locale, size } = testInfo.project.metadata as { locale: 'en' | 'fr'; size: 'desktop' | 'phone' };
   const t = copy[locale];
-  const searches =
+  const searches: [string, string][] =
     locale === 'fr'
       ? [
           ['publier', 'Créer une release'],
@@ -339,9 +339,10 @@ test('how-to guides are found by the words people use and read at phone width', 
     await page.keyboard.press('Escape');
   }
   await searchButton.click();
-  await page.getByRole('dialog').getByRole('combobox').fill(searches[0][0]);
-  await page.getByRole('dialog').getByRole('option').filter({ hasText: searches[0][1] }).first().click();
-  await expect(page.getByRole('heading', { level: 1, name: searches[0][1] })).toBeVisible();
+  const [words, title] = locale === 'fr' ? ['publier', 'Créer une release'] : ['publish', 'Make a release'];
+  await page.getByRole('dialog').getByRole('combobox').fill(words);
+  await page.getByRole('dialog').getByRole('option').filter({ hasText: title }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   await expect(page.getByText(locale === 'fr' ? 'Qui peut le faire :' : 'Who can do it:')).toBeVisible();
   await expect(page.getByRole('list').getByRole('listitem').first()).toBeVisible();
   await fitsViewport(page);
