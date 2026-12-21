@@ -1,0 +1,17 @@
+{
+  "title": "Guides pratiques",
+  "pages": [
+    "index",
+    "create-from-pack",
+    "edit-a-decision",
+    "run-scenarios",
+    "make-a-release",
+    "deploy-to-staging",
+    "approve-production",
+    "issue-and-revoke-tokens",
+    "decision-log",
+    "explain-a-decision",
+    "back-up-and-restore",
+    "upgrade"
+  ]
+}

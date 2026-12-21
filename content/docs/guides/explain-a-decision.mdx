@@ -1,0 +1,24 @@
+---
+title: 'Explain a decision in plain words'
+description: 'Have a model explain a recorded decision, without sending the fields you protect.'
+---
+
+**Who can do it:** Any member of the project reads explanations; an owner chooses which fields are never sent.
+
+**Also searched as:** explanation, explain, why, reason, plain language, AI, model, customer letter, adverse action.
+
+## Steps
+
+1. An owner opens **Settings** and lists the **Fields never sent for an explanation**, one path per line (for example `applicant.name`), then saves.
+
+   <GuideScreen guide="explain-decision" step={1} lang="en" alt="The fields never sent for an explanation" />
+
+2. In the decision log, open a decision and choose **Explain**. The explanation comes in the language you read Studio in.
+
+   <GuideScreen guide="explain-decision" step={2} lang="en" alt="A decision with its explanation" />
+
+3. Studio needs a model configured by the administrator; without one, or when the model fails, it says so and the decision itself is unchanged.
+
+## Reference
+
+[Installation: the explanation model](../../evidence/installation/)

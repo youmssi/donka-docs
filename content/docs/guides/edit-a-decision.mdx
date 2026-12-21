@@ -1,0 +1,26 @@
+---
+title: 'Edit a decision'
+description: 'Change a decision’s input fields and rules, then save a version.'
+---
+
+**Who can do it:** Editor or owner of the project.
+
+**Also searched as:** change a rule, update a decision, decision table, input fields, contract, save, version, commit.
+
+## Steps
+
+1. Open the project, then **Decisions**, and the decision to change.
+2. Choose **Input fields**, then **Add field**, type the field’s path (for example `customer.id`) and choose **Save field**. The input fields are the contract every request must meet.
+
+   <GuideScreen guide="edit-decision" step={1} lang="en" alt="Adding an input field to a decision" />
+
+   <GuideScreen guide="edit-decision" step={2} lang="en" alt="The saved input field in the list" />
+
+3. Change the rules in the editor. Check the result with the simulator’s **Run** button.
+4. Choose **Save version**, say **What changed**, and save. Studio runs every test scenario on the new version.
+
+   <GuideScreen guide="edit-decision" step={3} lang="en" alt="The Save version dialog with what changed" />
+
+## Reference
+
+[The input contract](../../evidence/runtime/contracts/)

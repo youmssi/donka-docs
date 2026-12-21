@@ -1,0 +1,18 @@
+---
+title: 'Upgrade Donka'
+description: 'Move to a newer release, checked and backed up first, rolled back on failure.'
+---
+
+**Who can do it:** The operator of the server. Studio tells administrators when a newer release is published.
+
+**Also searched as:** update, upgrade, new version, patch, migrate, donka-admin upgrade.
+
+## Steps
+
+1. Read the release notes, then run `donka-admin upgrade <version>` with the image of the version installed now, in the installation folder.
+2. It verifies the new images’ signatures, checks the versions are compatible, backs up, upgrades the Runtime and then Studio, and checks each.
+3. If a check fails, it puts everything back from the backup. Its report is in `upgrades/`.
+
+## Reference
+
+[Installation: upgrade](../../evidence/installation/#4-upgrade)

@@ -311,3 +311,38 @@ test('move to another version and read it from its own pinned sources', async ({
   await expect(page).toHaveURL(new RegExp(`127\\.0\\.0\\.1:\\d+/${locale}/$`));
   expect(errors).toEqual([]);
 });
+
+test('how-to guides are found by the words people use and read at phone width', async ({ page }, testInfo) => {
+  const { locale, size } = testInfo.project.metadata as { locale: 'en' | 'fr'; size: 'desktop' | 'phone' };
+  const t = copy[locale];
+  const searches =
+    locale === 'fr'
+      ? [
+          ['publier', 'Créer une release'],
+          ['clé API', 'Émettre et révoquer des jetons Runtime'],
+          ['mise en production', 'Approuver une release pour la production'],
+        ]
+      : [
+          ['publish', 'Make a release'],
+          ['API key', 'Issue and revoke Runtime tokens'],
+          ['go live', 'Approve a release for production'],
+        ];
+  await page.goto(`/${locale}/docs/guides/`);
+  const searchButton = page.getByRole('button', {
+    name: size === 'phone' ? t.search : new RegExp(`^${t.searchPlaceholder}`),
+    exact: size === 'phone',
+  });
+  for (const [words, title] of searches) {
+    await searchButton.click();
+    await page.getByRole('dialog').getByRole('combobox').fill(words);
+    await expect(page.getByRole('dialog').getByRole('option').filter({ hasText: title }).first()).toBeVisible();
+    await page.keyboard.press('Escape');
+  }
+  await searchButton.click();
+  await page.getByRole('dialog').getByRole('combobox').fill(searches[0][0]);
+  await page.getByRole('dialog').getByRole('option').filter({ hasText: searches[0][1] }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: searches[0][1] })).toBeVisible();
+  await expect(page.getByText(locale === 'fr' ? 'Qui peut le faire :' : 'Who can do it:')).toBeVisible();
+  await expect(page.getByRole('list').getByRole('listitem').first()).toBeVisible();
+  await fitsViewport(page);
+});

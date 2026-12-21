@@ -1,0 +1,31 @@
+---
+title: 'Approuver une release pour la production'
+description: 'Demander qu’une release passe en production, et l’approuver en tant que second propriétaire.'
+---
+
+**Qui peut le faire :** Un éditeur ou un propriétaire demande ; un autre propriétaire du projet approuve. Personne n’approuve sa propre demande.
+
+**Aussi cherché comme :** production, mise en production, publier en production, quatre yeux, double validation, validation, retour arrière.
+
+## Étapes
+
+1. Dans **Environnements**, sous **Production**, choisissez **Demander la publication** pour la release. Si elle lit un champ protégé, rédigez la **Justification pour la production**, puis choisissez **Demander l’approbation**.
+
+   <GuideScreen
+     guide="approve-production"
+     step={1}
+     lang="fr"
+     alt="Demande d’approbation pour la production avec une justification"
+   />
+
+2. Un autre propriétaire ouvre la demande depuis **Approbations** : les changements, les résultats des scénarios et la justification sont sur une seule page.
+
+   <GuideScreen guide="approve-production" step={2} lang="fr" alt="La page d’approbation qu’un propriétaire examine" />
+
+3. Il choisit **Approuver** et confirme. Les Runtimes de production prennent la release ; **Approbations** garde qui a décidé et quand.
+
+   <GuideScreen guide="approve-production" step={3} lang="fr" alt="Confirmation de l’approbation" />
+
+## Référence
+
+[Questionnaire de sécurité](../../evidence/security/questionnaire/)

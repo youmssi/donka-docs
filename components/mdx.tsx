@@ -1,9 +1,10 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { ArchitectureDiagram } from './architecture-diagram';
+import { GuideScreen } from './guide-screen';
 
 export function getMDXComponents(components?: MDXComponents) {
-  return { ...defaultMdxComponents, ArchitectureDiagram, ...components } satisfies MDXComponents;
+  return { ...defaultMdxComponents, ArchitectureDiagram, GuideScreen, ...components } satisfies MDXComponents;
 }
 
 export const useMDXComponents = getMDXComponents;

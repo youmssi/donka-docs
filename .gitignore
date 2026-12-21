@@ -9,6 +9,7 @@
 /content/docs/reference/
 /public/evidence/
 /public/reference/
+/public/guides/
 
 # test & build
 /coverage

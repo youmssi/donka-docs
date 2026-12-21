@@ -1,0 +1,31 @@
+---
+title: 'Modifier une décision'
+description: 'Changer les champs d’entrée et les règles d’une décision, puis enregistrer une version.'
+---
+
+**Qui peut le faire :** Éditeur ou propriétaire du projet.
+
+**Aussi cherché comme :** changer une règle, mettre à jour une décision, table de décision, champs d’entrée, contrat, enregistrer, version.
+
+## Étapes
+
+1. Ouvrez le projet, puis **Décisions**, et la décision à changer.
+2. Choisissez **Champs d’entrée**, puis **Ajouter un champ**, saisissez le chemin du champ (par exemple `customer.id`) et choisissez **Enregistrer le champ**. Les champs d’entrée sont le contrat que chaque demande doit respecter.
+
+   <GuideScreen guide="edit-decision" step={1} lang="fr" alt="Ajout d’un champ d’entrée à une décision" />
+
+   <GuideScreen guide="edit-decision" step={2} lang="fr" alt="Le champ d’entrée enregistré dans la liste" />
+
+3. Modifiez les règles dans l’éditeur. Vérifiez le résultat avec le bouton **Run** du simulateur.
+4. Choisissez **Enregistrer une version**, indiquez **Ce qui a changé** et enregistrez. Studio exécute chaque scénario de test sur la nouvelle version.
+
+   <GuideScreen
+     guide="edit-decision"
+     step={3}
+     lang="fr"
+     alt="La fenêtre Enregistrer une version avec ce qui a changé"
+   />
+
+## Référence
+
+[Le contrat d’entrée](../../evidence/runtime/contracts/)

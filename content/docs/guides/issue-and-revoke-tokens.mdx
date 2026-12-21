@@ -1,0 +1,26 @@
+---
+title: 'Issue and revoke Runtime tokens'
+description: 'Give a caller its own key to the Runtime, and take it back.'
+---
+
+**Who can do it:** Owner of the project.
+
+**Also searched as:** token, key, API key, access token, credential, secret, revoke, rotate, X-Access-Token.
+
+## Steps
+
+1. In **Environments**, in the environment the caller uses, choose **New token** and give it a **Name** that says who uses it.
+
+   <GuideScreen guide="tokens" step={1} lang="en" alt="Naming a new Runtime token" />
+
+2. Choose **New token**, then copy the token: it is shown only once, and Studio keeps only a fingerprint. The caller sends it as `X-Access-Token`.
+
+   <GuideScreen guide="tokens" step={2} lang="en" alt="The new token, shown once (hidden in this picture)" />
+
+3. To take it back, choose **Revoke** beside it and confirm. The Runtimes refuse it within a minute; other tokens keep working.
+
+   <GuideScreen guide="tokens" step={3} lang="en" alt="Revoking a token" />
+
+## Reference
+
+[Calling the Runtime](../../integrate/)
