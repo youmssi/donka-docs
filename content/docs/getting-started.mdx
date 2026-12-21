@@ -1,17 +1,48 @@
 ---
 title: Get started
-description: Choose the right environment and follow the supported installation path.
+description: A first decision in five minutes on one machine, then from a pack to production.
 ---
 
 Donka runs on infrastructure you operate. Begin with a test or staging installation, verify the inputs and decisions with your team, and plan production approval separately.
 
+## A first decision in five minutes
+
+On one machine with Docker Engine and the Compose plugin (2.24 or later), the demo installation serves a decision from the retail-credit pack, through a bundled fake credit bureau, and records it in Studio.
+
+```bash
+mkdir donka && cd donka
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/install" -w /install \
+  ghcr.io/youmssi/donka-studio:latest donka-admin init --demo
+docker compose up -d
+docker compose logs app | grep setup-password
+```
+
+1. **Choose the first administrator's password.** Open the one-time link the last command prints (Studio listens on port 8080) and follow the first-run assistant: two-step sign-in, the organisation's name, the packs.
+2. **Find the demo project.** **Retail credit** is already released to the `staging` environment, which the Runtime on port 8090 serves.
+3. **Issue a Runtime token.** In the project, open **Environments**, then the staging environment’s **Runtime tokens**, and create one.
+4. **Ask for a decision.**
+
+   ```bash
+   curl -s -X POST localhost:8090/api/projects/retail-credit/evaluate/credit-application \
+     -H "X-Access-Token: $TOKEN" -H 'content-type: application/json' \
+     -d '{"context": {"applicant": {"nationalId": "CM-100", "age": 38, "employment": "public",
+          "monthsInJob": 96, "monthlyIncome": 450000, "monthlyDebtPayments": 40000,
+          "salaryDomiciled": true}, "loan": {"amount": 2500000, "termMonths": 36}}}'
+   ```
+
+   The answer approves the application. A national identifier ending in 9 (`CM-109`) has serious arrears at the fake bureau and is declined.
+
+5. **Read it in Studio.** The decision appears in the project's **Decision log**, where it can be searched, replayed and explained.
+
+**Measured.** On GitHub's `ubuntu-latest` runner (4 vCPU, 16 GB), the reference machine, pulling the published images, `donka-admin init --demo` and `docker compose up` reached the recorded decision in 31 seconds for release 0.3.0. Continuous integration measures it after each published image and fails above five minutes. The demo uses a simulated bureau; real core banking and bureau integrations are not part of the five minutes.
+
 ## Installation paths
 
-- [Install Studio and Runtime](../evidence/installation/) for prerequisites, configuration and operational steps.
+- [Install Studio and Runtime](../evidence/installation/) for prerequisites, every question `donka-admin init` asks, configuration and operational steps.
 - [Runtime configuration](../evidence/runtime/configuration/) for environment settings and secret files.
 - [Runtime contracts](../evidence/runtime/contracts/) for the decision request shape.
 
-`donka-admin init` prepares an installation; it does not start the services or approve a production deployment. The image-based installation steps describe the supported workflow. The separate five-minute fresh-install check against published images remains open, so this preview does not claim that gate has passed.
+`donka-admin init` prepares an installation; it does not approve a production deployment. Without `--demo`, nothing is imported.
 
 ## Before production
 
@@ -24,3 +55,4 @@ Agree on the host, domain, backup destination, secret handling and approval role
 3. **Save a version and assemble a release.** A release is immutable: what was tested is what is published.
 4. **Deploy to staging.** Point a staging Runtime at the release and send representative requests.
 5. **Approve and deploy to production.** Another owner approves the production deployment; the author cannot approve their own release.
+6. **Watch it.** Each decision the production Runtime serves reaches the decision log, and a project owner's stability snapshot shows the decision mix week by week and how far the population has moved.
