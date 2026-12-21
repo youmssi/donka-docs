@@ -1,17 +1,48 @@
 ---
 title: Bien démarrer
-description: Choisir le bon environnement et suivre le parcours d’installation pris en charge.
+description: Une première décision en cinq minutes sur une machine, puis du pack à la production.
 ---
 
 Donka fonctionne sur l’infrastructure que vous exploitez. Commencez par une installation de test ou de préproduction, vérifiez les entrées et les décisions avec votre équipe, puis planifiez séparément l’approbation de production.
 
+## Une première décision en cinq minutes
+
+Sur une machine avec Docker Engine et le plugin Compose (2.24 ou plus récent), l’installation de démonstration sert une décision du pack de crédit aux particuliers, en passant par un faux bureau de crédit fourni, et l’enregistre dans Studio.
+
+```bash
+mkdir donka && cd donka
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/install" -w /install \
+  ghcr.io/youmssi/donka-studio:latest donka-admin init --demo
+docker compose up -d
+docker compose logs app | grep setup-password
+```
+
+1. **Choisir le mot de passe du premier administrateur.** Ouvrez le lien à usage unique qu’affiche la dernière commande (Studio écoute sur le port 8080) et suivez l’assistant de premier démarrage : connexion en deux étapes, nom de l’organisation, packs.
+2. **Trouver le projet de démonstration.** **Crédit aux particuliers** est déjà publié dans l’environnement `staging`, que sert le Runtime sur le port 8090.
+3. **Créer un jeton Runtime.** Dans le projet, ouvrez **Environnements**, puis les **Jetons Runtime** de l’environnement staging, et créez-en un.
+4. **Demander une décision.**
+
+   ```bash
+   curl -s -X POST localhost:8090/api/projects/retail-credit/evaluate/credit-application \
+     -H "X-Access-Token: $TOKEN" -H 'content-type: application/json' \
+     -d '{"context": {"applicant": {"nationalId": "CM-100", "age": 38, "employment": "public",
+          "monthsInJob": 96, "monthlyIncome": 450000, "monthlyDebtPayments": 40000,
+          "salaryDomiciled": true}, "loan": {"amount": 2500000, "termMonths": 36}}}'
+   ```
+
+   La réponse approuve la demande. Un identifiant national qui finit par 9 (`CM-109`) a de graves impayés au faux bureau et est refusé.
+
+5. **La lire dans Studio.** La décision apparaît dans le **Journal des décisions** du projet, où l’on peut la rechercher, la rejouer et l’expliquer.
+
+**Mesuré.** Sur le runner `ubuntu-latest` de GitHub (4 vCPU, 16 Go), la machine de référence, le téléchargement des images publiées, `donka-admin init --demo` et `docker compose up` ont mené à la décision enregistrée en 31 secondes pour la version 0.3.0. L’intégration continue le mesure après chaque image publiée et échoue au-delà de cinq minutes. La démonstration utilise un bureau simulé ; les intégrations réelles au système bancaire et aux bureaux de crédit ne font pas partie des cinq minutes.
+
 ## Parcours d’installation
 
-- [Installer Studio et Runtime](../evidence/installation/) pour les prérequis, la configuration et les opérations.
+- [Installer Studio et Runtime](../evidence/installation/) pour les prérequis, chaque question que pose `donka-admin init`, la configuration et les opérations.
 - [Configurer le Runtime](../evidence/runtime/configuration/) pour les paramètres et les fichiers de secrets.
 - [Contrats du Runtime](../evidence/runtime/contracts/) pour la forme des requêtes de décision.
 
-`donka-admin init` prépare une installation ; il ne démarre pas les services et n’approuve pas un déploiement en production. Les étapes d’installation par images décrivent le parcours pris en charge. Le contrôle distinct d’installation en moins de cinq minutes depuis les images publiées reste ouvert ; cet aperçu ne prétend pas qu’il est réussi.
+`donka-admin init` prépare une installation ; il n’approuve pas un déploiement en production. Sans `--demo`, rien n’est importé.
 
 ## Avant la production
 
@@ -24,3 +55,4 @@ Convenez avec le propriétaire client de l’hôte, du domaine, de la destinatio
 3. **Enregistrer une version et assembler une publication.** Une publication est immuable : ce qui a été testé est ce qui est publié.
 4. **Déployer en préproduction.** Faites charger la publication par un Runtime de préproduction et envoyez-lui des requêtes représentatives.
 5. **Approuver et déployer en production.** Un autre responsable approuve le déploiement en production ; l’auteur ne peut pas approuver sa propre publication.
+6. **Suivre.** Chaque décision servie par le Runtime de production arrive dans le journal des décisions, et l’instantané de stabilité d’un responsable du projet montre la répartition des décisions semaine après semaine et à quel point la population a bougé.

@@ -14,6 +14,15 @@ Applications send decision requests to the Runtime. Studio authors and publishes
 
 The CLI pull path is read-only with respect to Studio releases. The local MCP bridge is documented separately; integration of that bridge into Studio is planned, not available. Fieldkit and document-assisted AI authoring are Phase 2 work.
 
+## Core banking
+
+Two directions connect Donka to the core banking system, and both go through the Runtime:
+
+1. **The core banking system or a channel asks for a decision.** It sends `POST /api/projects/{project}/evaluate/{key}` with a Runtime token and the application's own reference in `X-Donka-Reference`. The answer carries the decision and its reason codes; the same reference finds the decision in Studio's log, replays it and explains it to a customer or an auditor.
+2. **A decision reads from the core banking system or a bureau.** A connector node calls an HTTP service during the evaluation (an account's balance, a salary domiciliation, a credit bureau report). Its secret stays on the Runtime (`DONKA_SECRET_<NAME>`), the hosts it may reach are listed, and timeouts, retries, a circuit breaker and a fallback decide what happens when the service does not answer. See [connectors](../evidence/runtime/connectors/).
+
+The connectors call any JSON-over-HTTP service the bank exposes. Ready-made adapters for named core banking systems (DNK-63) are not available: they wait for the pilot bank's integration questionnaire, so the first integration is mapped with the bank's own API.
+
 ## Test the boundary
 
 Use a staging release and representative inputs. Confirm failure behavior and decision-record delivery with the operators who own both services. See [Runtime configuration](../evidence/runtime/configuration/) for endpoint and queue settings.
