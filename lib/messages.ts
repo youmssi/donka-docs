@@ -25,8 +25,7 @@ export const messages = {
     cliDetail:
       'Pull releases and input contracts from Studio. The local MCP bridge is separate; Studio integration is planned.',
     fieldkit: 'Fieldkit',
-    fieldkitDetail: 'Phase 2: forms drawn from the same input contracts, not yet released.',
-    roadmap: 'Phase 2 · not yet released',
+    fieldkitDetail: 'Step-by-step forms drawn from a release’s input contract. The Runtime decides each submission.',
     pdf: 'Download the English PDF',
     versionNote: 'This version assembles the tagged Studio, Runtime and CLI releases it names.',
     developmentNote: 'This development snapshot pins exact Studio, Runtime and CLI commits; it is not a release.',
@@ -62,8 +61,8 @@ export const messages = {
     cliDetail:
       'Récupérer les publications et contrats d’entrée de Studio. Le pont MCP local est distinct ; son intégration à Studio est prévue.',
     fieldkit: 'Fieldkit',
-    fieldkitDetail: 'Phase 2 : des formulaires tirés des mêmes contrats d’entrée, pas encore publiés.',
-    roadmap: 'Phase 2 · pas encore publié',
+    fieldkitDetail:
+      'Des formulaires pas à pas tirés du contrat d’entrée d’une publication. Le Runtime décide chaque envoi.',
     pdf: 'Télécharger le PDF français',
     versionNote: 'Cette version assemble les publications étiquetées de Studio, Runtime et CLI qu’elle nomme.',
     developmentNote:

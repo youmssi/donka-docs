@@ -30,7 +30,6 @@ const copy = {
     home: 'Understand how Donka fits together.',
     discover: 'Discover Donka',
     diagram: 'How Donka connects',
-    planned: 'Phase 2 · not yet released',
     search: 'Open Search',
     searchPlaceholder: 'Search',
     noResults: 'No results found',
@@ -44,7 +43,6 @@ const copy = {
     home: 'Comprendre comment Donka s’assemble.',
     discover: 'Découvrir Donka',
     diagram: 'Les connexions de Donka',
-    planned: 'Phase 2 · pas encore publié',
     search: 'Ouvrir la recherche',
     searchPlaceholder: 'Rechercher',
     noResults: 'Aucun résultat',
@@ -92,7 +90,7 @@ test('read the diagram, navigate documentation and search in the current languag
   await expect(page.getByRole('heading', { level: 1, name: t.home })).toBeVisible();
   const diagram = page.getByRole('figure', { name: t.diagram });
   await expect(diagram.getByRole('heading', { name: 'Runtime', exact: true })).toBeVisible();
-  await expect(diagram.getByText(t.planned, { exact: true })).toBeVisible();
+  await expect(diagram.getByRole('heading', { name: 'Fieldkit', exact: true })).toBeVisible();
   await expect(diagram.getByRole('heading', { name: /MCP/ })).toBeVisible();
   expect(
     await diagram

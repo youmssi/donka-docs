@@ -54,8 +54,7 @@ button:focus-visible {
 .home-intro {
   max-width: 48rem;
 }
-.version-menu > summary,
-.phase-label {
+.version-menu > summary {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -180,14 +179,6 @@ button:focus-visible {
   margin-top: 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
-}
-.architecture-planned {
-  border-style: dashed;
-}
-.phase-label {
-  display: inline-block;
-  margin-top: 0.5rem;
-  color: var(--color-fd-muted-foreground);
 }
 .architecture figcaption {
   margin-top: 1.25rem;
