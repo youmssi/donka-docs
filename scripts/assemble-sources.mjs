@@ -226,13 +226,25 @@ const studioVariables = studioEnvironment
   .split(/\r?\n/)
   .map((line) => line.match(/^([A-Z][A-Z0-9_]*)=/)?.[1])
   .filter((name) => name !== undefined);
+/** A table cell MDX reads as text: one line, `|` escaped, and `<`, `>`, `{`, `}` outside code. */
+function cell(text) {
+  let value = String(text).replace(/\s+/g, ' ').trim().replaceAll('|', '\\|');
+  // A summary cut in the middle of a code span would leave the rest to be read as JSX.
+  if ((value.match(/`/g) ?? []).length % 2 === 1) value = value.replaceAll('`', '');
+  const entities = { '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;' };
+  return value
+    .split(/(`[^`]*`)/)
+    .map((part, index) => (index % 2 === 1 ? part : part.replace(/[<>{}]/g, (character) => entities[character])))
+    .join('');
+}
+
 function operationTable(document) {
   const rows = Object.entries(document.paths ?? {}).flatMap(([route, operations]) =>
     Object.entries(operations)
       .filter(([method]) => ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'].includes(method))
       .map(
         ([method, operation]) =>
-          `| \`${method.toUpperCase()}\` | \`${route}\` | ${operation.summary ?? operation.operationId ?? ''} |`,
+          `| \`${method.toUpperCase()}\` | \`${route}\` | ${cell(operation.summary ?? operation.operationId ?? '')} |`,
       ),
   );
   return ['| Method | Path | Summary |', '| --- | --- | --- |', ...rows].join('\n');
