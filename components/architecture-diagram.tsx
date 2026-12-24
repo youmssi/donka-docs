@@ -1,7 +1,7 @@
 import { BookOpen, FileInput, Network, Terminal, Workflow, Zap } from 'lucide-react';
 import { messages, type Locale } from '@/lib/messages';
 
-/** Shows the current product boundaries and explicitly identifies planned connections. */
+/** Shows the current product boundaries and the tools around them. */
 export function ArchitectureDiagram({ locale }: { locale: Locale }) {
   const t = messages[locale];
   return (
@@ -45,10 +45,9 @@ export function ArchitectureDiagram({ locale }: { locale: Locale }) {
           <h3>{t.cli}</h3>
           <p>{t.cliDetail}</p>
         </div>
-        <div className="architecture-node architecture-planned">
+        <div className="architecture-node">
           <FileInput aria-hidden="true" />
           <h3>{t.fieldkit}</h3>
-          <span className="phase-label">{t.roadmap}</span>
           <p>{t.fieldkitDetail}</p>
         </div>
       </div>
