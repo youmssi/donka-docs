@@ -1,5 +1,20 @@
 # Donka documentation
 
+[![CI](https://img.shields.io/github/actions/workflow/status/youmssi/donka-docs/ci.yml?branch=develop&label=CI)](https://github.com/youmssi/donka-docs/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/youmssi/donka-docs/deploy.yml?branch=develop&label=deploy)](https://github.com/youmssi/donka-docs/actions/workflows/deploy.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/youmssi/donka-docs/badge)](https://scorecard.dev/viewer/?uri=github.com/youmssi/donka-docs)
+[![English and French](https://img.shields.io/badge/i18n-English%20%C2%B7%20Fran%C3%A7ais-1d4f91)](content/docs)
+[![Part of Donka](https://img.shields.io/badge/part%20of-Donka-1d4f91)](https://github.com/youmssi/donka)
+
+[Donka Studio](https://github.com/youmssi/donka) · [Donka Runtime](https://github.com/youmssi/donka-runtime) ·
+[Donka CLI](https://github.com/youmssi/donka-cli) · [Security](https://github.com/youmssi/donka/blob/develop/SECURITY.md) ·
+[Contributing](CONTRIBUTING.md)
+
+The documentation of Donka, the decision platform for lenders: what it does, how to start, how to
+integrate it with a core banking system and channels, how to operate it, and the evidence a bank's
+security team asks for. Every page is in English and French, and each version of the site matches
+one release of Studio, the Runtime and the CLI.
+
 Static English/French product documentation built with Fumadocs and Next.js.
 `release-manifest.json` lists each documentation version and pins it to exact
 Studio, Runtime and CLI refs: tags for a release, commits for the development
