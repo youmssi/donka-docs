@@ -1,0 +1,27 @@
+---
+title: 'Rédiger des règles avec l’assistant'
+description: 'Demander une nouvelle décision ou un changement à partir des documents du projet, vérifier la proposition et reprendre ce que vous acceptez.'
+since: development
+---
+
+**Qui peut le faire :** Les éditeurs et les propriétaires demandent des propositions et les acceptent. Tout membre peut demander à l’assistant ce que fait une décision.
+
+**Aussi cherché comme :** IA, assistant, rédiger, écrire des règles, générer, à partir de documents, politique en règles, proposition, discussion, question, pourquoi, demande de changement, LLM, modèle.
+
+L’assistant fait partie de la rédaction des règles : il demande un modèle de langue (Ollama sur votre propre machine ou une API payante) et une licence qui inclut la rédaction. Les documents choisis sont envoyés à ce modèle ; rien n’atteint une décision avant que vous l’acceptiez.
+
+## Étapes
+
+1. Mettez d’abord la politique dans la [bibliothèque de documents](../upload-documents/) du projet.
+2. **Une nouvelle décision :** sous **Décisions**, choisissez **Rédiger depuis les documents**, donnez la **Clé de la décision**, cochez les **Documents à utiliser**, dites **Que doit faire la décision ?** (par exemple « l’éligibilité au prêt sur salaire selon la politique de crédit »), puis **Demander une proposition**.
+3. **Un changement :** ouvrez la décision dans l’éditeur et choisissez **Assistant**. Demandez le changement, par exemple « appliquer le nouveau revenu minimum de l’article 4 », avec les documents sur lesquels il repose.
+4. L’assistant rédige, puis Studio vérifie la proposition : le graphe doit se charger, son contrat d’entrée doit être valide et ses scénarios de test doivent passer. Une vérification échouée retourne au modèle avec les erreurs, quelques fois ; la proposition indique si elle est passée du premier coup, après corrections, ou échoue encore. Avec un modèle local, cela peut prendre quelques minutes.
+5. Lisez la proposition : **Ce qui change**, nœud par nœud ; la section du document que chaque règle cite ; chaque **Supposition : sans source** ; et les **Questions laissées ouvertes par les documents**.
+6. Sous **Choisissez ce que vous reprenez**, cochez le graphe de la décision avec son contrat d’entrée, et chaque scénario voulu. Choisissez **Accepter la sélection** : elle arrive dans le brouillon, comme votre modification, à enregistrer en version comme d’habitude. Ou choisissez **Écarter**.
+7. Pour comprendre une décision, choisissez **Assistant**, puis **Demander** : demandez ce que fait une règle ou d’où vient un champ, en joignant des documents au besoin. La réponse cite les nœuds et les sections sur lesquels elle repose. Quand la demande est un changement, un éditeur le fait rédiger en proposition, qui s’ouvre depuis la réponse.
+
+Chaque proposition garde le modèle qui l’a écrite, le temps pris et les jetons utilisés. Essayez une proposition à côté du brouillon dans le [bac à sable](../try-in-the-playground/) avant de l’accepter.
+
+## Référence
+
+[Précision de la rédaction par modèle](../../evidence/operations/authoring-accuracy/) · [ADR 013](../../evidence/decisions/013/)

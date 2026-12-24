@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { selectVersion } from './docs-version.mjs';
+import { availableIn, selectVersion } from './docs-version.mjs';
 import { guideScreens } from './guide-screens.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +19,8 @@ const releaseManifest = JSON.parse(await readFile(releaseManifestPath, 'utf8'));
 const { version: selectedVersion } = selectVersion(releaseManifest);
 const tagged = Object.values(selectedVersion.repositories ?? {}).every((release) => release?.tag);
 for (const [key, repository] of Object.entries(manifest.repositories)) {
+  // A file added after a release is documented from the version its `since` names.
+  repository.files = repository.files.filter((entry) => availableIn(releaseManifest, selectedVersion.id, entry.since));
   const release = selectedVersion.repositories?.[key];
   if (!release || (release.tag === null ? !/^[a-f0-9]{40}$/.test(release.ref) : release.ref !== release.tag)) {
     throw new Error(`Invalid ${key} source in documentation release ${selectedVersion.id}`);
@@ -224,13 +226,25 @@ const studioVariables = studioEnvironment
   .split(/\r?\n/)
   .map((line) => line.match(/^([A-Z][A-Z0-9_]*)=/)?.[1])
   .filter((name) => name !== undefined);
+/** A table cell MDX reads as text: one line, `|` escaped, and `<`, `>`, `{`, `}` outside code. */
+function cell(text) {
+  let value = String(text).replace(/\s+/g, ' ').trim().replaceAll('|', '\\|');
+  // A summary cut in the middle of a code span would leave the rest to be read as JSX.
+  if ((value.match(/`/g) ?? []).length % 2 === 1) value = value.replaceAll('`', '');
+  const entities = { '<': '&lt;', '>': '&gt;', '{': '&#123;', '}': '&#125;' };
+  return value
+    .split(/(`[^`]*`)/)
+    .map((part, index) => (index % 2 === 1 ? part : part.replace(/[<>{}]/g, (character) => entities[character])))
+    .join('');
+}
+
 function operationTable(document) {
   const rows = Object.entries(document.paths ?? {}).flatMap(([route, operations]) =>
     Object.entries(operations)
       .filter(([method]) => ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'].includes(method))
       .map(
         ([method, operation]) =>
-          `| \`${method.toUpperCase()}\` | \`${route}\` | ${operation.summary ?? operation.operationId ?? ''} |`,
+          `| \`${method.toUpperCase()}\` | \`${route}\` | ${cell(operation.summary ?? operation.operationId ?? '')} |`,
       ),
   );
   return ['| Method | Path | Summary |', '| --- | --- | --- |', ...rows].join('\n');

@@ -35,6 +35,30 @@
           "translatedPath": "docs/performance.fr.md"
         },
         {
+          "path": "docs/local.md",
+          "slug": "operations/local",
+          "title": "Donka on one machine",
+          "titleFr": "Donka sur une seule machine",
+          "translatedPath": "docs/local.fr.md",
+          "since": "development"
+        },
+        {
+          "path": "docs/limits.md",
+          "slug": "operations/limits",
+          "title": "Limits of Studio and the Runtime",
+          "titleFr": "Limites de Studio et du Runtime",
+          "translatedPath": "docs/limits.fr.md",
+          "since": "development"
+        },
+        {
+          "path": "docs/authoring-accuracy.md",
+          "slug": "operations/authoring-accuracy",
+          "title": "Authoring accuracy per model",
+          "titleFr": "Précision de la rédaction par modèle",
+          "translatedPath": "docs/authoring-accuracy.fr.md",
+          "since": "development"
+        },
+        {
           "path": "docs/security/questionnaire.md",
           "slug": "security/questionnaire",
           "title": "Security questionnaire",
@@ -139,6 +163,12 @@
           "path": "docs/adr/008-hardware-matched-performance-baselines.md",
           "slug": "decisions/008",
           "title": "ADR 008: Hardware-matched performance baselines"
+        },
+        {
+          "path": "docs/adr/013-ai-authoring-grounded-proposals.md",
+          "slug": "decisions/013",
+          "title": "ADR 013: AI authoring as grounded, engine-checked proposals",
+          "since": "development"
         }
       ]
     },

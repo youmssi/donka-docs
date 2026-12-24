@@ -29,3 +29,15 @@ export function versionHome(id: string, lang: Locale): string {
 export function asset(pathname: string): string {
   return `${basePath}${pathname}`;
 }
+
+/**
+ * Whether a page whose frontmatter says `since` belongs in this build. The manifest lists versions
+ * newest first, so a page is in every version from `since` up; a page without `since` is in all.
+ */
+export function availableIn(since: string | undefined, current: string = currentId): boolean {
+  if (!since) return true;
+  const ids = versions.map((entry) => entry.id);
+  const first = ids.indexOf(since);
+  if (first === -1) throw new Error(`Unknown documentation version in a page's since: ${since}`);
+  return ids.indexOf(current) <= first;
+}

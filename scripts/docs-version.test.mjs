@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { basePathOf, checkManifest, selectVersion } from './docs-version.mjs';
+import { availableIn, basePathOf, checkManifest, selectVersion } from './docs-version.mjs';
 
 const release = {
   id: '0.2',
@@ -33,4 +33,16 @@ test('refuses a release that pins an untagged revision', () => {
     repositories: { ...release.repositories, studio: { ref: 'main', tag: 'v0.2.0' } },
   };
   assert.throws(() => checkManifest({ current: '0.2', versions: [mismatched] }), /studio/);
+});
+
+test('a page or file starting at a version is in that version and the newer ones only', () => {
+  const older = { ...release, id: '0.1' };
+  const manifest = { current: '0.2', versions: [development, release, older] };
+  assert.equal(availableIn(manifest, '0.1', undefined), true);
+  assert.equal(availableIn(manifest, 'development', 'development'), true);
+  assert.equal(availableIn(manifest, '0.2', 'development'), false);
+  assert.equal(availableIn(manifest, 'development', '0.2'), true);
+  assert.equal(availableIn(manifest, '0.2', '0.2'), true);
+  assert.equal(availableIn(manifest, '0.1', '0.2'), false);
+  assert.throws(() => availableIn(manifest, '0.2', '9.9'), /Unknown documentation version/);
 });

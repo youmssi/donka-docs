@@ -5,12 +5,16 @@
     "create-from-pack",
     "edit-a-decision",
     "run-scenarios",
+    "try-in-the-playground",
     "make-a-release",
     "deploy-to-staging",
     "approve-production",
     "issue-and-revoke-tokens",
     "decision-log",
+    "upload-documents",
+    "draft-with-the-assistant",
     "explain-a-decision",
+    "follow-up-requests",
     "back-up-and-restore",
     "upgrade"
   ]
