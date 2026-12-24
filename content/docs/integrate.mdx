@@ -21,7 +21,17 @@ Two directions connect Donka to the core banking system, and both go through the
 1. **The core banking system or a channel asks for a decision.** It sends `POST /api/projects/{project}/evaluate/{key}` with a Runtime token and the application's own reference in `X-Donka-Reference`. The answer carries the decision and its reason codes; the same reference finds the decision in Studio's log, replays it and explains it to a customer or an auditor.
 2. **A decision reads from the core banking system or a bureau.** A connector node calls an HTTP service during the evaluation (an account's balance, a salary domiciliation, a credit bureau report). Its secret stays on the Runtime (`DONKA_SECRET_<NAME>`), the hosts it may reach are listed, and timeouts, retries, a circuit breaker and a fallback decide what happens when the service does not answer. See [connectors](../evidence/runtime/connectors/).
 
-The connectors call any JSON-over-HTTP service the bank exposes. Ready-made adapters for named core banking systems (DNK-63) are not available: they wait for the pilot bank's integration questionnaire, so the first integration is mapped with the bank's own API.
+A connector authenticates the way the bank's service asks:
+
+- **A secret in a header**, such as an API key.
+- **OAuth2 client credentials**: the token endpoint, client id and scopes are in the connector's settings and the client secret stays on the Runtime. The token is reused until shortly before it expires and fetched again once after a `401`; a failing token endpoint counts towards the retries and the circuit breaker.
+- **Mutual TLS**: the Runtime presents a client certificate and trusts the bank's CA. A wrong certificate fails with an error that names the connector, never the secret.
+
+Studio's editor sets these up; a simulation answers from the node's mocks and calls nothing. No token, key or certificate appears in a release, a log, a trace or the decision log. The pilot bank's own system is connected by configuration once its integration questionnaire is answered.
+
+## Online requests
+
+A form that Fieldkit puts online asks the Runtime for the decision, then sends the request to Studio's follow-up queue with the same reference. Staff see it there, assign it, log their calls and move it through its statuses. Fieldkit holds two tokens, both created in Studio: a Runtime token for the decision and a decision-log token of the same environment for the queue. The release must be published to that environment.
 
 ## Test the boundary
 

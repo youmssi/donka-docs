@@ -21,7 +21,17 @@ Deux sens relient Donka au système bancaire central, et tous deux passent par l
 1. **Le système bancaire ou un canal demande une décision.** Il envoie `POST /api/projects/{project}/evaluate/{key}` avec un jeton Runtime et la référence propre du dossier dans `X-Donka-Reference`. La réponse porte la décision et ses codes motifs ; la même référence retrouve la décision dans le journal de Studio, la rejoue et l’explique à un client ou à un auditeur.
 2. **Une décision lit le système bancaire ou un bureau.** Un nœud connecteur appelle un service HTTP pendant l’évaluation (le solde d’un compte, une domiciliation de salaire, un rapport de bureau de crédit). Son secret reste sur le Runtime (`DONKA_SECRET_<NAME>`), les hôtes qu’il peut joindre sont listés, et délais, nouvelles tentatives, disjoncteur et valeur de repli décident de ce qui se passe quand le service ne répond pas. Voir les [connecteurs](../evidence/runtime/connectors/).
 
-Les connecteurs appellent tout service JSON sur HTTP que la banque expose. Des adaptateurs prêts à l’emploi pour des systèmes bancaires nommés (DNK-63) ne sont pas disponibles : ils attendent le questionnaire d’intégration de la banque pilote ; la première intégration se fait donc avec l’API de la banque elle-même.
+Un connecteur s’authentifie comme le service de la banque le demande :
+
+- **Un secret dans un en-tête**, comme une clé d’API.
+- **OAuth2 client credentials** : le point de terminaison du jeton, l’identifiant client et les portées sont dans les réglages du connecteur, et le secret client reste sur le Runtime. Le jeton est réutilisé jusqu’à peu avant son expiration et redemandé une fois après un `401` ; un point de terminaison du jeton en échec compte dans les nouvelles tentatives et le disjoncteur.
+- **TLS mutuel** : le Runtime présente un certificat client et fait confiance à l’autorité de certification de la banque. Un mauvais certificat échoue avec une erreur qui nomme le connecteur, jamais le secret.
+
+L’éditeur de Studio configure ces méthodes ; une simulation répond à partir des réponses simulées du nœud et n’appelle rien. Aucun jeton, aucune clé ni aucun certificat n’apparaît dans une publication, un journal, une trace ou le journal des décisions. Le système de la banque pilote se connecte par configuration, une fois son questionnaire d’intégration rempli.
+
+## Demandes en ligne
+
+Un formulaire mis en ligne par Fieldkit demande la décision au Runtime, puis envoie la demande à la file de suivi de Studio avec la même référence. Le personnel la retrouve là, l’attribue, note ses appels et la fait avancer d’un statut à l’autre. Fieldkit tient deux jetons, tous deux créés dans Studio : un jeton Runtime pour la décision et un jeton du journal des décisions du même environnement pour la file. Il faut que la publication ait été envoyée dans cet environnement.
 
 ## Tester les limites
 
