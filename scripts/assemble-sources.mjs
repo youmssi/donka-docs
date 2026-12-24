@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { selectVersion } from './docs-version.mjs';
+import { availableIn, selectVersion } from './docs-version.mjs';
 import { guideScreens } from './guide-screens.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +19,8 @@ const releaseManifest = JSON.parse(await readFile(releaseManifestPath, 'utf8'));
 const { version: selectedVersion } = selectVersion(releaseManifest);
 const tagged = Object.values(selectedVersion.repositories ?? {}).every((release) => release?.tag);
 for (const [key, repository] of Object.entries(manifest.repositories)) {
+  // A file added after a release is documented from the version its `since` names.
+  repository.files = repository.files.filter((entry) => availableIn(releaseManifest, selectedVersion.id, entry.since));
   const release = selectedVersion.repositories?.[key];
   if (!release || (release.tag === null ? !/^[a-f0-9]{40}$/.test(release.ref) : release.ref !== release.tag)) {
     throw new Error(`Invalid ${key} source in documentation release ${selectedVersion.id}`);

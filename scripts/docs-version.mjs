@@ -35,6 +35,17 @@ export function checkManifest(manifest) {
   return manifest;
 }
 
+/**
+ * Whether something that starts at version `since` belongs in version `id`. The manifest lists
+ * versions newest first; without `since`, it belongs everywhere.
+ */
+export function availableIn(manifest, id, since) {
+  if (!since) return true;
+  const ids = manifest.versions.map((version) => version.id);
+  if (!ids.includes(since)) throw new Error(`Unknown documentation version in since: ${since}`);
+  return ids.indexOf(id) <= ids.indexOf(since);
+}
+
 /** The version being built: DONKA_DOCS_VERSION, or the manifest's current version. */
 export function selectVersion(manifest, env = process.env) {
   checkManifest(manifest);

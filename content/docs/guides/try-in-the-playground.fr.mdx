@@ -1,0 +1,24 @@
+---
+title: 'Essayer une décision dans le bac à sable'
+description: 'Remplir le formulaire de la décision, fixer à la main les réponses des connecteurs, comparer une proposition au brouillon et la faire tourner sur les décisions passées.'
+since: development
+---
+
+**Qui peut le faire :** Tout membre du projet essaie une décision. La faire tourner sur les décisions passées demande un propriétaire du projet et une licence qui inclut l’analyse.
+
+**Aussi cherché comme :** bac à sable, terrain d’essai, essayer, tester, et si, simuler, formulaire, réponse de connecteur, maquette, comparer, proposition, décisions passées, rétro-test, impact.
+
+Rien de ce que vous faites dans le bac à sable n’est enregistré : il exécute la décision telle qu’elle est dans l’éditeur, modifications non enregistrées comprises.
+
+## Étapes
+
+1. Ouvrez la décision dans l’éditeur et choisissez **Bac à sable**.
+2. Remplissez **Le formulaire, tel que Fieldkit le pose** : les mêmes questions, dans le même ordre, que le formulaire que voit le demandeur. Une décision sans contrat d’entrée reçoit son entrée en JSON.
+3. Sous **Réponses des connecteurs**, chaque connecteur répond avec sa maquette. Pour essayer un autre cas, choisissez **Fixer à la main la réponse de …** et saisissez la réponse, par exemple un bureau de crédit qui signale des impayés. Aucun service n’est appelé.
+4. Pour comparer, choisissez une proposition de l’assistant de rédaction sous **Exécuter une proposition à côté du brouillon**, ou **Aucune : le brouillon seul**.
+5. Choisissez **Exécuter**. Le **Brouillon actuel** et la **Proposition** affichent leur résultat côte à côte, chacun avec sa trace, nœud par nœud ; une proposition affiche aussi les sources qu’elle cite.
+6. Pour voir qui un changement déplacerait, ouvrez **Décisions passées**, choisissez la **Version à faire tourner** (le brouillon ou la proposition) et une période, puis lancez l’analyse. Studio refait tourner ce que la production a décidé sur cette période et montre la répartition des résultats avant et après, les passages d’un résultat à l’autre et les enregistrements qui changent. Il mesure le volume et la répartition des résultats seulement : il ne mesure pas le risque et ne prouve pas l’équité.
+
+## Référence
+
+Les [scénarios de test](../run-scenarios/) gardent un cas pour de bon ; [l’assistant de rédaction](../draft-with-the-assistant/) écrit les propositions.

@@ -1,0 +1,25 @@
+---
+title: 'Ajouter les politiques dont vos règles viennent'
+description: 'Garder les politiques et procédures d’un projet dans sa bibliothèque de documents, version par version, pour que l’assistant de rédaction s’en serve.'
+since: development
+---
+
+**Qui peut le faire :** Les éditeurs et les propriétaires du projet ajoutent et suppriment les documents ; les lecteurs les lisent.
+
+**Aussi cherché comme :** documents, bibliothèque, politique, procédure, politique de crédit, ajouter, PDF, Word, source, réglementation, circulaire.
+
+La bibliothèque fait partie de la rédaction des règles. Elle demande un modèle de langue (Ollama sur votre propre machine ou une API payante) et une licence qui inclut la rédaction ; sans eux, la page l’indique.
+
+## Étapes
+
+1. Dans le projet, ouvrez **Documents** et choisissez **Ajouter un document**.
+2. Choisissez le fichier : un PDF avec du texte, un document Word (DOCX), du Markdown ou du texte. Un PDF scanné ne contient pas de texte : exportez-le depuis l’original, ou passez-le d’abord par une reconnaissance de texte.
+3. Studio le découpe en sections, chacune avec son titre et sa page. Un fichier du même nom qu’un document déjà présent en devient la nouvelle version ; les versions précédentes restent lisibles sous **Versions**.
+4. Ouvrez un document pour lire ses **Sections** : l’assistant les cite par leur numéro quand il rédige une règle.
+5. Pour retirer un document et toutes ses versions définitivement, choisissez **Supprimer le document**. Le journal d’audit garde la trace de la suppression.
+
+Chaque lecture d’un document est inscrite au journal d’audit, car ces documents peuvent être confidentiels. Un document n’est envoyé au modèle de langue que lorsque quelqu’un le joint à une demande à l’assistant.
+
+## Référence
+
+[Rédiger des règles avec l’assistant](../draft-with-the-assistant/)

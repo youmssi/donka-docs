@@ -1,0 +1,25 @@
+---
+title: 'Add the policies your rules come from'
+description: 'Keep a project’s policies and procedures in its document library, version by version, for the authoring assistant to draft from.'
+since: development
+---
+
+**Who can do it:** Editors and owners of the project add and delete documents; viewers read them.
+
+**Also searched as:** documents, library, policy, procedure, credit policy, upload, PDF, Word, source, regulation, circular.
+
+The library is part of rule authoring. It needs a language model (Ollama on your own machine or a paid API) and a licence that includes authoring; without them, the page says so.
+
+## Steps
+
+1. In the project, open **Documents** and choose **Upload a document**.
+2. Choose the file: a PDF with text, a Word document (DOCX), Markdown or text. A scanned PDF holds no text: export it from the original, or run it through text recognition first.
+3. Studio reads it into sections, each with its heading and page. A file with the same name as a document already in the library becomes its new version; earlier versions stay readable under **Versions**.
+4. Open a document to read its **Sections**: the assistant cites them by number when it drafts a rule.
+5. To remove a document and all its versions for good, choose **Delete the document**. The audit log keeps that it was deleted.
+
+Each reading of a document is recorded in the audit log, as these documents can be confidential. A document is sent to the language model only when someone attaches it to a request to the assistant.
+
+## Reference
+
+[Draft rules with the assistant](../draft-with-the-assistant/)

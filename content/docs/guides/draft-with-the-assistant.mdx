@@ -1,0 +1,27 @@
+---
+title: 'Draft rules with the assistant'
+description: 'Ask for a new decision or a change from the project’s documents, check the proposal, and take what you accept.'
+since: development
+---
+
+**Who can do it:** Editors and owners ask for proposals and accept them. Any member asks the assistant what a decision does.
+
+**Also searched as:** AI, assistant, draft, write rules, generate, from documents, policy to rules, proposal, chat, ask, question, why, change request, LLM, model.
+
+The assistant is part of rule authoring: it needs a language model (Ollama on your own machine or a paid API) and a licence that includes authoring. The documents you choose are sent to that model; nothing reaches a decision until you accept it.
+
+## Steps
+
+1. Put the policy in the project’s [document library](../upload-documents/) first.
+2. **A new decision:** under **Decisions**, choose **Draft from documents**, give the **Decision key**, tick the **Documents to draft from**, say **What should the decision do?** (for example “the salary loan eligibility from the credit policy”), then **Ask for a proposal**.
+3. **A change:** open the decision in the editor and choose **Assistant**. Ask for the change, for example “apply the new minimum income of article 4”, with the documents it rests on.
+4. The assistant drafts, then Studio checks the proposal: the graph must load, its input contract must be valid and its test scenarios must pass. A failed check goes back to the model with the errors, a few times; the proposal says whether it passed on the first try, after corrections, or still fails. With a local model, this can take a few minutes.
+5. Read the proposal: **What it changes**, node by node; the section of the document each rule cites; any **Assumption: no source**; and the **Questions the documents leave open**.
+6. Under **Choose what to take**, tick the decision graph with its input contract, and each scenario you want. Choose **Accept the selection**: it lands in the draft, as your edit, to save as a version as usual. Or choose **Discard**.
+7. To understand a decision, choose **Assistant**, then **Ask**: ask what a rule does or where a field comes from, and attach documents if needed. The answer cites the nodes and sections it rests on. When what you ask is a change, an editor gets it drafted as a proposal, which opens from the answer.
+
+Each proposal records the model that wrote it, how long it took and the tokens it used. Try a proposal beside the draft in the [playground](../try-in-the-playground/) before accepting it.
+
+## Reference
+
+[Authoring accuracy per model](../../evidence/operations/authoring-accuracy/) · [ADR 013](../../evidence/decisions/013/)

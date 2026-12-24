@@ -1,0 +1,24 @@
+---
+title: 'Try a decision in the playground'
+description: 'Fill the decision’s form, set connector answers by hand, compare a proposal with the draft, and run it on past decisions.'
+since: development
+---
+
+**Who can do it:** Any member of the project tries a decision. Running it on past decisions needs a project owner and a licence that includes analysis.
+
+**Also searched as:** playground, sandbox, try, test, what if, simulate, form, connector answer, mock, compare, proposal, past decisions, backtest, impact.
+
+Nothing you do in the playground is saved: it runs the decision as it stands in the editor, unsaved changes included.
+
+## Steps
+
+1. Open the decision in the editor and choose **Playground**.
+2. Fill **The form, as Fieldkit asks it**: the same questions, in the same order, as the form an applicant sees. A decision without an input contract takes its input as JSON instead.
+3. Under **Connector answers**, each connector answers with its mock. To try another case, choose **Set …’s answer by hand** and type the answer, for example a bureau that reports arrears. No service is called.
+4. To compare, choose a proposal of the authoring assistant under **Run a proposal beside the draft**, or **None: the draft only**.
+5. Choose **Run**. The **Current draft** and the **Proposal** show their result side by side, each with its trace, node by node; a proposal also shows the sources it cites.
+6. To see who a change would move, open **Past decisions**, choose the **Version to run** (the draft or the proposal) and a period, then **Run analysis**. Studio reruns what production decided over that period and shows the outcome mix before and after, the transitions and the records that changed. It measures volume and outcome mix only: it does not measure risk or prove fairness.
+
+## Reference
+
+[Test scenarios](../run-scenarios/) keep a case for good; [the authoring assistant](../draft-with-the-assistant/) writes the proposals.
