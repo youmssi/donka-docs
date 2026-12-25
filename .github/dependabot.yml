@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # Keeps the pinned action SHAs fresh: one grouped pull request a week.
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    target-branch: 'develop'
+    schedule:
+      interval: 'weekly'
+    groups:
+      actions:
+        patterns: ['*']
+  # The site's dependencies, also grouped; security updates come as they are published.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    target-branch: 'develop'
+    schedule:
+      interval: 'weekly'
+    groups:
+      npm:
+        patterns: ['*']
