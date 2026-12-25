@@ -6,15 +6,15 @@ since: development
 
 **Who can do it:** Editors and owners of the project add and delete documents; viewers read them.
 
-**Also searched as:** documents, library, policy, procedure, credit policy, upload, PDF, Word, source, regulation, circular.
+**Also searched as:** documents, library, policy, procedure, credit policy, upload, PDF, Word, scan, picture, OCR, table, source, regulation, circular.
 
 The library is part of rule authoring. It needs a language model (Ollama on your own machine or a paid API) and a licence that includes authoring; without them, the page says so.
 
 ## Steps
 
 1. In the project, open **Documents** and choose **Upload a document**.
-2. Choose the file: a PDF with text, a Word document (DOCX), Markdown or text. A scanned PDF holds no text: export it from the original, or run it through text recognition first.
-3. Studio reads it into sections, each with its heading and page. A file with the same name as a document already in the library becomes its new version; earlier versions stay readable under **Versions**.
+2. Choose the file: a PDF, a Word document (DOCX), Markdown, text, or a picture of a page (PNG, JPEG).
+3. Studio reads it into sections, each with its heading and page. A scanned PDF or a picture needs a document reader that an administrator turns on: Docling, which recognises the text and keeps tables, or a vision model on the language model's endpoint. The document then says **Read by Docling** or **Read by the vision model**, and names any page that gave almost no text, to check against the original. A file with the same name as a document already in the library becomes its new version; earlier versions stay readable under **Versions**.
 4. Open a document to read its **Sections**: the assistant cites them by number when it drafts a rule.
 5. To remove a document and all its versions for good, choose **Delete the document**. The audit log keeps that it was deleted.
 
