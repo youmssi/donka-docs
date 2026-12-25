@@ -14,9 +14,25 @@ Rien de ce que vous faites dans le bac à sable n’est enregistré : il exécut
 
 1. Ouvrez la décision dans l’éditeur et choisissez **Bac à sable**.
 2. Remplissez **Le formulaire, tel que Fieldkit le pose** : les mêmes questions, dans le même ordre, que le formulaire que voit le demandeur. Une décision sans contrat d’entrée reçoit son entrée en JSON.
+
+   <GuideScreen
+     guide="try-in-the-playground"
+     step={1}
+     lang="fr"
+     alt="Le bac à sable avec le formulaire de la décision rempli"
+   />
+
 3. Sous **Réponses des connecteurs**, chaque connecteur répond avec sa maquette. Pour essayer un autre cas, choisissez **Fixer à la main la réponse de …** et saisissez la réponse, par exemple un bureau de crédit qui signale des impayés. Aucun service n’est appelé.
 4. Pour comparer, choisissez une proposition de l’assistant de rédaction sous **Exécuter une proposition à côté du brouillon**, ou **Aucune : le brouillon seul**.
 5. Choisissez **Exécuter**. Le **Brouillon actuel** et la **Proposition** affichent leur résultat côte à côte, chacun avec sa trace, nœud par nœud ; une proposition affiche aussi les sources qu’elle cite.
+
+   <GuideScreen
+     guide="try-in-the-playground"
+     step={2}
+     lang="fr"
+     alt="Le résultat du brouillon après Exécuter, avec sa trace"
+   />
+
 6. Pour voir qui un changement déplacerait, ouvrez **Décisions passées**, choisissez la **Version à faire tourner** (le brouillon ou la proposition) et une période, puis lancez l’analyse. Studio refait tourner ce que la production a décidé sur cette période et montre la répartition des résultats avant et après, les passages d’un résultat à l’autre et les enregistrements qui changent. Il mesure le volume et la répartition des résultats seulement : il ne mesure pas le risque et ne prouve pas l’équité.
 
 ## Référence

@@ -13,9 +13,28 @@ Fieldkit sends each request its Runtime answered to Studio, with the applicant�
 ## Steps
 
 1. In the project, open **Requests to follow up**. The newest come first and the list refreshes on its own.
+
+   <GuideScreen
+     guide="follow-up-requests"
+     step={1}
+     lang="en"
+     alt="The Requests to follow up queue with a request from Fieldkit"
+   />
+
 2. Filter by result, status, **Waiting too long** or **Mine**. A request nobody has called within the installation’s target (24 hours by default) is flagged, and its owner, or the project’s owners, are emailed once.
 3. Open a request to read the answers and the decision. Under **Follow-up**, choose its **Owner** and its status: pre-qualified, contacted, in verification, complete and sent on, abandoned, or not eligible.
+
+   <GuideScreen
+     guide="follow-up-requests"
+     step={2}
+     lang="en"
+     alt="A request with its owner, a logged call and its new status"
+   />
+
 4. **Owners:** to give new requests an owner as they arrive, choose **Assignment** and add a rule: a **Product**, a **Branch**, or both, and who it **Goes to**. A rule naming both a product and a branch wins over one naming only one of them; a request no rule covers has nobody until someone takes it.
+
+   <GuideScreen guide="follow-up-requests" step={3} lang="en" alt="The Assignment dialog where owners add a rule" />
+
 5. After each call, choose **Log a call** and say **How the call went**: reached, no answer, wrong number, or call back later. Then **Log the call**.
 
 Opening a request, assigning it, moving it on and logging a call are each recorded in the audit log, as a request holds personal data.

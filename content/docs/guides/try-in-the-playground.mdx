@@ -14,9 +14,20 @@ Nothing you do in the playground is saved: it runs the decision as it stands in 
 
 1. Open the decision in the editor and choose **Playground**.
 2. Fill **The form, as Fieldkit asks it**: the same questions, in the same order, as the form an applicant sees. A decision without an input contract takes its input as JSON instead.
+
+   <GuideScreen
+     guide="try-in-the-playground"
+     step={1}
+     lang="en"
+     alt="The playground with the decision’s form filled in"
+   />
+
 3. Under **Connector answers**, each connector answers with its mock. To try another case, choose **Set …’s answer by hand** and type the answer, for example a bureau that reports arrears. No service is called.
 4. To compare, choose a proposal of the authoring assistant under **Run a proposal beside the draft**, or **None: the draft only**.
 5. Choose **Run**. The **Current draft** and the **Proposal** show their result side by side, each with its trace, node by node; a proposal also shows the sources it cites.
+
+   <GuideScreen guide="try-in-the-playground" step={2} lang="en" alt="The draft’s result after Run, with its trace" />
+
 6. To see who a change would move, open **Past decisions**, choose the **Version to run** (the draft or the proposal) and a period, then **Run analysis**. Studio reruns what production decided over that period and shows the outcome mix before and after, the transitions and the records that changed. It measures volume and outcome mix only: it does not measure risk or prove fairness.
 
 ## Reference
