@@ -26,10 +26,42 @@
 
 ## Introduction
 
-The documentation of Donka, the decision platform for lenders: what it does, how to start, how to
-integrate it with a core banking system and channels, how to operate it, and the evidence a bank's
-security team asks for. Every page is in English and French, and each version of the site matches
-one release of Studio, the Runtime and the CLI.
+The documentation site of [Donka](https://github.com/youmssi/donka), the business rules
+management system: what each service does, how to start, how to integrate it with your systems,
+how to operate it, and the evidence a security team asks for. Every page is in English and French,
+and each version of the site is built from one release of Studio, the Runtime and the CLI.
+
+## How the site is built
+
+The site writes little of its own. It assembles each version from the pages, OpenAPI documents
+and evidence of the product repositories, pinned in `release-manifest.json`, and publishes a
+static site with no server.
+
+```mermaid
+flowchart LR
+    studio["Donka Studio<br/>guides, ADRs, packs, OpenAPI"] --> build
+    runtime["Donka Runtime<br/>guides, OpenAPI"] --> build
+    cli["Donka CLI<br/>commands"] --> build
+    subgraph docs["donka-docs · this repository"]
+        manifest["release-manifest.json<br/>pinned refs"] --> build["Build<br/>Fumadocs on Next.js"]
+        pages["Pages in English<br/>and French"] --> build
+    end
+    build --> site["Static site, search<br/>and PDFs per version"]
+    site --> vercel["Vercel"]
+    style docs fill:#e8eef7,stroke:#1d4f91,stroke-width:2px
+```
+
+## Stack
+
+| Part                 | Technology                                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------- |
+| Site                 | Fumadocs (core, MDX, UI) on Next.js 16, React 19, static export                                      |
+| Styles               | Tailwind CSS 4                                                                                       |
+| Search               | A local index exported with the site, no hosted service                                              |
+| PDFs                 | Chromium through Playwright                                                                          |
+| Generated references | the Runtime's OpenAPI document, exported with Rust; Studio's OpenAPI document and the CLI's commands |
+| Tests                | ESLint, TypeScript, the link checker, Playwright on the static site                                  |
+| Hosting              | Vercel, deployed from GitHub Actions                                                                 |
 
 ## What it holds
 

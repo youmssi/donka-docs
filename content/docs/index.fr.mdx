@@ -3,14 +3,15 @@ title: Découvrir Donka
 description: Des règles métier à écrire, tester, publier et examiner.
 ---
 
-Donka est une plateforme de gestion des décisions auto-hébergée. Les équipes
-écrivent leurs règles métier sous forme de graphes, les simulent avec des exemples,
-enregistrent des versions et publient des releases. Les applications clientes
-appellent un Runtime distinct pour évaluer ces règles.
+Donka est un système de gestion des règles métier (BRMS) auto-hébergé. Les
+équipes écrivent leurs règles métier sous forme de graphes, les simulent avec
+des exemples, enregistrent des versions et publient des releases. Les
+applications clientes appellent un Runtime distinct pour évaluer ces règles.
 
-Le premier pilote vise une banque ou un établissement de microfinance, mais la
-plateforme reste indépendante du secteur. Le scoring crédit, les contrôles KYC
-et les limites de transaction sont des exemples de décisions.
+Donka n'appartient à aucun métier en particulier : une règle reçoit du JSON et
+rend du JSON. Le risque et le crédit bancaires sont son premier terrain
+d'application, avec les packs de démarrage et donka-scorecard ; les contrôles
+KYC et les limites de transaction sont d'autres exemples de décisions.
 
 ## Qui l’utilise
 
@@ -19,7 +20,7 @@ et les limites de transaction sont des exemples de décisions.
 - **Les exploitants** installent les produits, gèrent les clés et sauvegardes et surveillent les services.
 - **Les développeurs** appellent le Runtime ou récupèrent les artefacts et contrats d’entrée avec le CLI.
 
-## Trois produits
+## Les services
 
 **Studio** conserve les projets, brouillons modifiables, versions enregistrées,
 scénarios, publications, permissions et enregistrements de décision. Un déploiement
@@ -33,6 +34,14 @@ attendent dans une mémoire tampon bornée jusqu’à ce que Studio puisse les r
 **Le CLI donka** récupère les artefacts publiés et contrats d’entrée de Studio
 pour les pipelines de livraison. Il vérifie les téléchargements et aide à maintenir
 les formulaires en accord avec leurs contrats d’entrée.
+
+**Fieldkit** est un outil de formulaires autonome : une question par écran,
+des réponses et des webhooks, sans autre service. Il peut aussi être un client
+de Donka : un formulaire prend alors ses questions dans le contrat d’entrée
+d’une publication, et le Runtime décide chaque envoi.
+
+**donka-scorecard** construit une grille de score statistique explicable sur le
+poste d’un data scientist et l’exporte en pack que Studio importe.
 
 ## Cas d'usage : les packs de démarrage
 
