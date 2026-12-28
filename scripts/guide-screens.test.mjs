@@ -42,6 +42,39 @@ test('a release with screens puts them in place', async () => {
   assert.ok(existsSync(path.join(target, 'fr', 'release-1.png')));
 });
 
+test('with a token, a private release is read through the API', async () => {
+  const target = path.join(await mkdtemp(path.join(tmpdir(), 'guides-')), 'guides');
+  const body = await archive({
+    'guide-screens/index.json': index,
+    'guide-screens/en/release-1.png': PNG,
+    'guide-screens/fr/release-1.png': PNG,
+  });
+  const calls = [];
+  const fetchImpl = async (url, options = {}) => {
+    calls.push({ url, authorization: options.headers?.authorization, accept: options.headers?.accept });
+    if (url.endsWith('/releases/tags/v0.4.0')) {
+      return Response.json({ assets: [{ name: 'guide-screens.tar.gz', url: 'https://api.github.com/assets/1' }] });
+    }
+    return new Response(body);
+  };
+  const found = await guideScreens({ tag: 'v0.4.0', target, fetchImpl, token: 'secret' });
+  assert.deepEqual(found.guides, { release: 1 });
+  assert.deepEqual(calls, [
+    {
+      url: 'https://api.github.com/repos/youmssi/donka/releases/tags/v0.4.0',
+      authorization: 'Bearer secret',
+      accept: 'application/vnd.github+json',
+    },
+    { url: 'https://api.github.com/assets/1', authorization: 'Bearer secret', accept: 'application/octet-stream' },
+  ]);
+});
+
+test('with a token, a release without the asset has no screens', async () => {
+  const target = path.join(await mkdtemp(path.join(tmpdir(), 'guides-')), 'guides');
+  const fetchImpl = async () => Response.json({ assets: [] });
+  assert.equal(await guideScreens({ tag: 'v0.2.0', target, fetchImpl, token: 'secret' }), null);
+});
+
 test('a release without screens, or no tag, leaves none', async () => {
   const target = path.join(await mkdtemp(path.join(tmpdir(), 'guides-')), 'guides');
   await mkdir(target);
