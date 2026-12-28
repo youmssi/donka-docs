@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 60
     env:
       DONKA_DOCS_SOURCES_ROOT: ${{ github.workspace }}/.sources
+      # Reads Studio's repository and releases once they are private (see README, Deployment).
+      DONKA_SOURCES_TOKEN: ${{ secrets.STUDIO_READ_TOKEN }}
       VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
     steps:

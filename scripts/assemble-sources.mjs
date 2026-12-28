@@ -92,7 +92,13 @@ function readPinned(repository, filePath) {
 }
 
 // A link between two assembled files stays on the site; any other relative link goes to the
-// pinned source on GitHub.
+// pinned source on GitHub, unless the repository is private ("private": true in
+// content-sources.json), whose files readers cannot open.
+
+/** `[text](url)` for a public repository, the text alone for a private one. */
+function sourceLink(repository, text, url) {
+  return repository.private ? text : `[${text}](${url})`;
+}
 const assembledSlugs = new Map(
   Object.entries(manifest.repositories).flatMap(([key, repository]) =>
     repository.files.flatMap((entry) =>
@@ -100,6 +106,26 @@ const assembledSlugs = new Map(
     ),
   ),
 );
+
+const privateRepositories = Object.entries(manifest.repositories).filter(([, repository]) => repository.private);
+
+/**
+ * A link written as a full URL into a private repository, from any page: to the page that
+ * assembles that file when there is one, otherwise its words alone, since readers cannot open it.
+ */
+function privateTarget(href, page) {
+  for (const [key, repository] of privateRepositories) {
+    if (href !== repository.url && !href.startsWith(`${repository.url}/`) && !href.startsWith(`${repository.url}#`))
+      continue;
+    const [file, ...anchor] = href.slice(repository.url.length).split('#');
+    const blob = /^\/blob\/[^/]+\/(.+)$/.exec(file);
+    const onSite = blob && page && assembledSlugs.get(`${key}:${blob[1]}`);
+    if (!onSite) return { text: true };
+    const relative = path.posix.relative(page.slug, onSite) || '.';
+    return { href: `${relative}/${anchor.length ? `#${anchor.join('#')}` : ''}` };
+  }
+  return undefined;
+}
 
 function rewriteLinks(markdown, repository, sourcePath, page) {
   const lines = markdown.split(/\r?\n/);
@@ -114,6 +140,9 @@ function rewriteLinks(markdown, repository, sourcePath, page) {
     }
     if (fence) continue;
     lines[index] = line.replace(/(!?\[[^\]]*\]\()([^\s)]+)([^)]*\))/g, (whole, start, href, end) => {
+      const intoPrivate = privateTarget(href, page);
+      if (intoPrivate?.text) return start.startsWith('!') ? '' : start.slice(1, -2);
+      if (intoPrivate) return `${start}${intoPrivate.href}${end}`;
       if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) return whole;
       const [file, ...anchor] = href.split('#');
       const base = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), file));
@@ -122,6 +151,13 @@ function rewriteLinks(markdown, repository, sourcePath, page) {
       if (onSite) {
         const relative = path.posix.relative(page.slug, onSite) || '.';
         return `${start}${relative}/${anchor.length ? `#${anchor.join('#')}` : ''}${end}`;
+      }
+      // A private repository's files cannot be opened by readers: a file the site publishes as an
+      // artifact goes to that copy; any other keeps its words without the link.
+      if (repository.private) {
+        const artifact = (repository.artifacts ?? []).find((item) => item.path === base);
+        if (artifact) return `${start}/evidence/${artifact.output}${end}`;
+        return start.startsWith('!') ? '' : start.slice(1, -2);
       }
       const target = `${repository.url}/blob/${repository.ref}/${base}${anchor.length ? `#${anchor.join('#')}` : ''}`;
       return `${start}${target}${end}`;
@@ -166,7 +202,7 @@ for (const [key, repository] of Object.entries(manifest.repositories)) {
       const englishOnly = locale === 'fr' && !frenchPath;
       const sourceLanguage = useFrench ? 'fr' : 'en';
       const revision = repository.tag ? `tag ${repository.tag}` : `commit ${repository.commit.slice(0, 12)}`;
-      const attribution = `> Source: [${key}/${sourcePath}](${repository.url}/blob/${repository.ref}/${sourcePath}) (${revision})${englishOnly ? ' · English source' : ''}\n\n`;
+      const attribution = `> Source: ${sourceLink(repository, `${key}/${sourcePath}`, `${repository.url}/blob/${repository.ref}/${sourcePath}`)} (${revision})${englishOnly ? ' · English source' : ''}\n\n`;
       const content = `---\ntitle: ${JSON.stringify(localeTitle)}\nsourceLanguage: ${sourceLanguage}\n---\n\n${attribution}${body}\n`;
       const relativeOutput = `${slug}${locale === 'fr' ? '.fr' : ''}.md`;
       generated.push({
@@ -259,16 +295,20 @@ const generatedReferences = {
   'cli.mdx': `---\ntitle: Donka CLI\n---\n\nGenerated directly from \`donka --help\` for the exact CLI source revision in the release manifest.\n\n${cliHelp.map((item) => `### \`${item.command}\`\n\n\`\`\`text\n${item.output}\n\`\`\``).join('\n\n')}\n`,
   'cli.fr.mdx': `---\ntitle: CLI Donka\n---\n\nSortie générée directement à partir de \`donka --help\` pour la révision CLI exacte du manifest. Les commandes sont affichées dans leur langue d'origine.\n\n${cliHelp.map((item) => `### \`${item.command}\`\n\n\`\`\`text\n${item.output}\n\`\`\``).join('\n\n')}\n`,
 };
-const artifactSourceLink = `${manifest.repositories.studio.url}/blob/${manifest.repositories.studio.ref}/docs/rules-sync.md`;
+const artifactSourceLink = sourceLink(
+  manifest.repositories.studio,
+  'Studio docs/rules-sync.md',
+  `${manifest.repositories.studio.url}/blob/${manifest.repositories.studio.ref}/docs/rules-sync.md`,
+);
 const artifactFormatBody = rewriteLinks(
   stripFrontmatter(artifactFormatSource).replace(/^# .+\r?\n+/, ''),
   manifest.repositories.studio,
   'docs/rules-sync.md',
 );
 generatedReferences['artifact-format.mdx'] =
-  `---\ntitle: Artifact format and rules sync\n---\n\n> Source: [Studio docs/rules-sync.md](${artifactSourceLink}) (${manifest.repositories.studio.tag ? `tag ${manifest.repositories.studio.tag}` : `commit ${manifest.repositories.studio.commit.slice(0, 12)}`})\n\n${artifactFormatBody}\n`;
+  `---\ntitle: Artifact format and rules sync\n---\n\n> Source: ${artifactSourceLink} (${manifest.repositories.studio.tag ? `tag ${manifest.repositories.studio.tag}` : `commit ${manifest.repositories.studio.commit.slice(0, 12)}`})\n\n${artifactFormatBody}\n`;
 generatedReferences['artifact-format.fr.mdx'] =
-  `---\ntitle: Format des artefacts et synchronisation\n---\n\n> Source en anglais : [Studio docs/rules-sync.md](${artifactSourceLink})\n\n${artifactFormatBody}\n`;
+  `---\ntitle: Format des artefacts et synchronisation\n---\n\n> Source en anglais : ${artifactSourceLink}\n\n${artifactFormatBody}\n`;
 const studioConfigurationPage = `---\ntitle: Configuration variables\n---\n\nGenerated from the exact Studio environment template pinned in the release manifest. Runtime settings are listed in the [Runtime configuration guide](/en/docs/evidence/runtime/configuration/). CLI options and environment inputs appear in the [generated command reference](/en/docs/reference/cli/).\n\n| Variable |\n| --- |\n${studioVariables.map((name) => `| \`${name}\` |`).join('\n')}\n\n[Studio environment template](/evidence/studio-configuration.env)\n`;
 const studioConfigurationPageFr = `---\ntitle: Variables de configuration\n---\n\nGénéré depuis le modèle d'environnement Studio épinglé dans le manifest. Les paramètres Runtime figurent dans le [guide de configuration Runtime](/fr/docs/evidence/runtime/configuration/). Les options CLI figurent dans la [référence des commandes générée](/fr/docs/reference/cli/).\n\n| Variable |\n| --- |\n${studioVariables.map((name) => `| \`${name}\` |`).join('\n')}\n\n[Modèle d'environnement Studio](/evidence/studio-configuration.env)\n`;
 Object.assign(generatedReferences, {
@@ -281,7 +321,7 @@ Object.assign(generatedReferences, {
   )
     .map(
       ([key, repository]) =>
-        `- [${key} ${repository.tag ?? 'Development'}](${repository.tag ? `${repository.url}/releases/tag/${repository.tag}` : `${repository.url}/releases`})`,
+        `- ${sourceLink(repository, `${key} ${repository.tag ?? 'Development'}`, repository.tag ? `${repository.url}/releases/tag/${repository.tag}` : `${repository.url}/releases`)}`,
     )
     .join('\n')}\n`,
   'release-notes.fr.mdx': `---\ntitle: Notes de version\n---\n\nLes produits Donka sont publiés indépendamment. Les versions publiées renvoient vers les pages de publication de chaque produit. ${tagged ? `Cette version assemble les publications étiquetées ci-dessous.` : `Cet instantané de développement utilise des commits épinglés.`}\n\n${Object.entries(
@@ -289,7 +329,7 @@ Object.assign(generatedReferences, {
   )
     .map(
       ([key, repository]) =>
-        `- [${key} ${repository.tag ?? 'Développement'}](${repository.tag ? `${repository.url}/releases/tag/${repository.tag}` : `${repository.url}/releases`})`,
+        `- ${sourceLink(repository, `${key} ${repository.tag ?? 'Développement'}`, repository.tag ? `${repository.url}/releases/tag/${repository.tag}` : `${repository.url}/releases`)}`,
     )
     .join('\n')}\n`,
 });
@@ -334,8 +374,8 @@ for (const item of generatedArtifacts) {
   await writeFile(target, item.content, 'utf8');
 }
 const intro = {
-  en: `---\ntitle: Product documentation and evidence\n---\n\nThese guides are assembled from the Studio, Runtime and CLI repositories at the exact commits listed below. The original files remain authoritative. Each page links to its source revision. The [machine-readable source manifest](/evidence/source-manifest.json) records the pinned commits and SHA-256 hashes of the original files.\n\nThe security dossier contains self-assessments and scoped evidence. It does not imply independent certification or a completed external penetration test. Performance figures describe the documented test environment. Installation steps do not establish the separate published-image installation gate.\n\nThe French section includes translated source pages where available. Every English source remains identified on French routes.\n`,
-  fr: `---\ntitle: Documentation produit et éléments de preuve\n---\n\nCes guides sont assemblés depuis les dépôts Studio, Runtime et CLI aux commits exacts indiqués ci-dessous. Les fichiers d’origine font autorité. Chaque page renvoie à sa révision source. Le [manifest source lisible par machine](/evidence/source-manifest.json) indique les commits épinglés et les empreintes SHA-256 des fichiers originaux.\n\nLe dossier de sécurité contient des autoévaluations et des éléments de preuve délimités. Il ne vaut ni certification indépendante ni test d’intrusion externe réalisé. Les mesures de performance décrivent l’environnement indiqué. Les étapes d’installation ne valident pas le contrôle distinct d’installation depuis les images publiées.\n\nLa section française reprend les sources traduites lorsqu’elles existent. Chaque source anglaise reste signalée dans les pages françaises.\n`,
+  en: `---\ntitle: Product documentation and evidence\n---\n\nThese guides are assembled from the Studio, Runtime and CLI repositories at the exact commits listed below. The original files remain authoritative. Each page names its source file and revision, with a link when the repository is public. The [machine-readable source manifest](/evidence/source-manifest.json) records the pinned commits and SHA-256 hashes of the original files.\n\nThe security dossier contains self-assessments and scoped evidence. It does not imply independent certification or a completed external penetration test. Performance figures describe the documented test environment. Installation steps do not establish the separate published-image installation gate.\n\nThe French section includes translated source pages where available. Every English source remains identified on French routes.\n`,
+  fr: `---\ntitle: Documentation produit et éléments de preuve\n---\n\nCes guides sont assemblés depuis les dépôts Studio, Runtime et CLI aux commits exacts indiqués ci-dessous. Les fichiers d’origine font autorité. Chaque page indique son fichier source et sa révision, avec un lien quand le dépôt est public. Le [manifest source lisible par machine](/evidence/source-manifest.json) indique les commits épinglés et les empreintes SHA-256 des fichiers originaux.\n\nLe dossier de sécurité contient des autoévaluations et des éléments de preuve délimités. Il ne vaut ni certification indépendante ni test d’intrusion externe réalisé. Les mesures de performance décrivent l’environnement indiqué. Les étapes d’installation ne valident pas le contrôle distinct d’installation depuis les images publiées.\n\nLa section française reprend les sources traduites lorsqu’elles existent. Chaque source anglaise reste signalée dans les pages françaises.\n`,
 };
 await writeFile(path.join(outputRoot, 'index.md'), intro.en, 'utf8');
 await writeFile(path.join(outputRoot, 'index.fr.md'), intro.fr, 'utf8');

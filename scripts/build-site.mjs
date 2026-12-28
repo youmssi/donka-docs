@@ -21,6 +21,19 @@ function run(command, args, options = {}) {
   execFileSync(command, args, { stdio: 'inherit', cwd: root, ...options });
 }
 
+// With DONKA_SOURCES_TOKEN, a token that can read the private repositories (Studio's), every git
+// command run from here sends it to GitHub in a header, as actions/checkout does, so it never
+// appears in a URL or a log. The partial clones fetch blobs later, so the header stays for the
+// whole build, the assembly included.
+if (process.env.DONKA_SOURCES_TOKEN) {
+  const basic = Buffer.from(`x-access-token:${process.env.DONKA_SOURCES_TOKEN}`).toString('base64');
+  Object.assign(process.env, {
+    GIT_CONFIG_COUNT: '1',
+    GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+    GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${basic}`,
+  });
+}
+
 function commitOf(directory, ref) {
   return execFileSync('git', ['-C', directory, 'rev-parse', `${ref}^{commit}`], { encoding: 'utf8' }).trim();
 }

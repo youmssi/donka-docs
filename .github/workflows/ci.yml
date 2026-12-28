@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 60
     env:
       DONKA_DOCS_SOURCES_ROOT: ${{ github.workspace }}/.sources
+      # Reads Studio's repository and releases once they are private (see README, Deployment).
+      DONKA_SOURCES_TOKEN: ${{ secrets.STUDIO_READ_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Current version's sources

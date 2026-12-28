@@ -149,6 +149,18 @@ It does nothing until the repository has these settings, under Secrets and varia
 | `VERCEL_PROJECT_ID` | Variable | The `donka-docs` project's ID (`prj_…`), under the project's settings           |
 | `VERCEL_TOKEN`      | Secret   | A token scoped to that team, created and entered by the Vercel account's holder |
 
+The site copies guides and references from Studio's repository and its releases. Once that
+repository is private, CI and the deployment read it with one more secret, under the same
+settings:
+
+| Name                | Kind   | Value                                                                                    |
+| ------------------- | ------ | ---------------------------------------------------------------------------------------- |
+| `STUDIO_READ_TOKEN` | Secret | A fine-grained token with read-only Contents access to `youmssi/donka`, and nothing else |
+
+Pages assembled from a private repository name their source file and revision without a link,
+since readers cannot open it (`"private": true` in `content-sources.json`). To build locally,
+export the same token as `DONKA_SOURCES_TOKEN` before `pnpm build:site`.
+
 ## What the site claims
 
 The site does not claim that a five-minute published-image install, external

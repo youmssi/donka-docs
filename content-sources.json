@@ -3,6 +3,7 @@
     "studio": {
       "directory": "studio",
       "url": "https://github.com/youmssi/donka",
+      "private": true,
       "artifacts": [
         {
           "path": "docs/performance.json",
@@ -26,6 +27,12 @@
           "slug": "reference/studio-interactive",
           "title": "Studio API reference",
           "titleFr": "Référence API Studio"
+        },
+        {
+          "path": "docs/artifact-format.md",
+          "slug": "reference/artifact-format",
+          "title": "Artifact format",
+          "titleFr": "Format des artefacts"
         },
         {
           "path": "docs/performance.md",

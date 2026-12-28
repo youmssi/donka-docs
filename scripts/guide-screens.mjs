@@ -10,8 +10,29 @@ import path from 'node:path';
 
 const ENTRY = /^guide-screens\/(?:(?:en|fr)\/(?:[a-z]+(?:-[a-z]+)*-[1-9][0-9]*\.png)?|index\.json)?$/;
 
+const REPOSITORY = 'youmssi/donka';
+
 export function assetUrl(tag) {
-  return `https://github.com/youmssi/donka/releases/download/${encodeURIComponent(tag)}/guide-screens.tar.gz`;
+  return `https://github.com/${REPOSITORY}/releases/download/${encodeURIComponent(tag)}/guide-screens.tar.gz`;
+}
+
+/**
+ * Downloads the archive of a release. A public release's asset opens by its URL; once Studio's
+ * repository is private, DONKA_SOURCES_TOKEN (a token that can read it) finds the asset through
+ * the API. A 404 means the release has no screens.
+ */
+async function download(tag, fetchImpl, token) {
+  if (!token) return fetchImpl(assetUrl(tag), { redirect: 'follow' });
+  const headers = { authorization: `Bearer ${token}`, 'x-github-api-version': '2022-11-28' };
+  const release = await fetchImpl(
+    `https://api.github.com/repos/${REPOSITORY}/releases/tags/${encodeURIComponent(tag)}`,
+    { headers: { ...headers, accept: 'application/vnd.github+json' } },
+  );
+  if (!release.ok) return release;
+  const asset = (await release.json()).assets?.find((item) => item.name === 'guide-screens.tar.gz');
+  if (!asset) return new Response(null, { status: 404 });
+  // The asset redirects to storage on another host, which the redirect reaches without the token.
+  return fetchImpl(asset.url, { headers: { ...headers, accept: 'application/octet-stream' }, redirect: 'follow' });
 }
 
 /** Checks a downloaded archive's entries, then the index it carries against its files. */
@@ -42,12 +63,18 @@ export async function unpack(archive, target) {
 }
 
 /** Fetches the screens of a Studio release; returns their index, or null when it has none. */
-export async function guideScreens({ tag, target, fetchImpl = globalThis.fetch, strict = Boolean(process.env.CI) }) {
+export async function guideScreens({
+  tag,
+  target,
+  fetchImpl = globalThis.fetch,
+  strict = Boolean(process.env.CI),
+  token = process.env.DONKA_SOURCES_TOKEN,
+}) {
   await rm(target, { recursive: true, force: true });
   if (!tag) return null;
   let response;
   try {
-    response = await fetchImpl(assetUrl(tag), { redirect: 'follow' });
+    response = await download(tag, fetchImpl, token);
   } catch (error) {
     if (strict) throw new Error(`Cannot download the guide screens of ${tag}`, { cause: error });
     console.warn(`The guide screens of ${tag} could not be downloaded; the guides show no pictures.`);

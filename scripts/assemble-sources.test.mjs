@@ -38,10 +38,15 @@ test('assembles exact pinned sources, translation provenance, and safe links', a
   assert.equal(translatedInstall.sha256, createHash('sha256').update(originalTranslation).digest('hex'));
 
   const installText = await readFile(path.join(evidence, translatedInstall.output), 'utf8');
+  // Studio's repository is private: its pages name their source without linking to it.
   assert.match(
     installText,
-    new RegExp(`github\\.com/youmssi/donka/blob/${manifest.repositories.studio.ref}/docs/install\\.fr\\.md`),
+    new RegExp(`> Source: studio/docs/install\\.fr\\.md \\(tag ${manifest.repositories.studio.ref}\\)`),
   );
+  assert.doesNotMatch(installText, /github\.com\/youmssi\/donka[/)#]/);
+  // A public repository's page that links into Studio reaches the page assembling that file.
+  const contracts = await readFile(path.join(evidence, 'runtime/contracts.md'), 'utf8');
+  assert.doesNotMatch(contracts, /github\.com\/youmssi\/donka[/)#]/);
   assert.match(installText, /title: "Installation"/);
   assert.equal(
     await readFile(path.join(evidence, 'runtime/configuration.fr.md'), 'utf8').then((text) =>
@@ -58,8 +63,9 @@ test('assembles exact pinned sources, translation provenance, and safe links', a
   );
 
   const performance = await readFile(path.join(evidence, 'operations', 'performance.md'), 'utf8');
-  assert.match(performance, /github\.com\/youmssi\/donka\/blob\//);
-  assert.match(performance, /github\.com\/youmssi\/donka\/blob\/.+docs\/performance\.json/);
+  // The baseline Studio's guide links to is the copy the site publishes, not the private file.
+  assert.doesNotMatch(performance, /github\.com\/youmssi\/donka[/)#]/);
+  assert.match(performance, /\]\(\/evidence\/performance-baseline\.json\)/);
 
   const artifact = await readFile(path.join(root, 'public', 'evidence', 'performance-baseline.json'));
   const source = execFileSync('git', [
