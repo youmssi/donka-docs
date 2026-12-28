@@ -203,10 +203,9 @@ test('review trust evidence and the pinned performance baseline', async ({ page 
   await expect(page).toHaveURL(new RegExp(`/${locale}/docs/evidence/security/asvs/$`));
   await expect(page.getByRole('heading', { level: 1, name: /OWASP ASVS/ })).toBeVisible();
   if (locale === 'fr') await expect(page.getByText(/English source/)).toBeVisible();
-  await expect(page.getByRole('link', { name: /studio\/docs\/security\/asvs\.md/ })).toHaveAttribute(
-    'href',
-    new RegExp(`^https://github\\.com/youmssi/donka/blob/${sourceManifest.repositories.studio.ref}/`),
-  );
+  // Studio's repository is private: the page names its source and revision without a link to it.
+  await expect(page.getByText(/Source: studio\/docs\/security\/asvs\.md \((?:tag|commit) /)).toBeVisible();
+  await expect(page.getByRole('link', { name: /studio\/docs\/security\/asvs\.md/ })).toHaveCount(0);
   await fitsViewport(page);
 
   await page.goto(`/${locale}/docs/performance/`);
